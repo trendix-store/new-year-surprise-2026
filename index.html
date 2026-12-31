@@ -61,7 +61,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
 <script>
 (function(){
   var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),status=document.getElementById('gate-status'),yearTransition=document.getElementById('year-transition');
-  var iterations=600000,magic='MOOONV1!';
+  var iterations=600000,magic='MOOONV1!',gatePassword='Mon&Nesro4/11/2024';
   function loadParts(){
     var cacheVersion='rebuilt-confirmed-password-20270101';
     return Promise.all(Array.from({length:32},function(_,index){
@@ -95,7 +95,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
       var total=parts.reduce(function(sum,part){return sum+part.byteLength},0),raw=new Uint8Array(total),cursor=0;
       parts.forEach(function(part){raw.set(new Uint8Array(part),cursor);cursor+=part.byteLength});
       if(decode(raw.subarray(0,8))!==magic)throw new Error('ملف المفاجأة مش صالح.');
-      var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),{name:'PBKDF2'},false,['deriveKey']);
+      var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(gatePassword),{name:'PBKDF2'},false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(8,24),iterations:iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
       var clear=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(24,36),tagLength:128},key,raw.slice(36)));
       var view=new DataView(clear.buffer,clear.byteOffset,clear.byteLength),manifestLength=view.getUint32(0,false),manifest=JSON.parse(decode(clear.subarray(4,4+manifestLength))),dataStart=4+manifestLength,replacements=[];

@@ -64,7 +64,13 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   var iterations=600000,magic='MOOONV1!';
   function loadParts(){
     var cacheVersion='instant-entry-fixed-20261231';
-    return Promise.all(Array.from({length:26},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion),{cache:'no-store'}).then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
+    return Promise.all(Array.from({length:26},function(_,index){
+      var controller=new AbortController();
+      var timeout=setTimeout(function(){controller.abort()},20000);
+      return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion)+'&part='+String(index+1),{cache:'no-store',signal:controller.signal})
+        .then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})
+        .finally(function(){clearTimeout(timeout)});
+    })).catch(function(){return null});
   }
   var partsPromise=loadParts();
   var isUnlocking=false;
@@ -80,7 +86,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   async function unlock(event){
     event.preventDefault();
     if(isUnlocking)return;
-    isUnlocking=true;button.disabled=true;button.textContent='جاري الدخول...';field.readOnly=true;status.textContent='';
+    isUnlocking=true;button.disabled=true;button.textContent='جاري الدخول...';field.readOnly=true;status.textContent='جاري تجهيز المفاجأة يا قلبي...';
     try{
       var parts=await partsPromise;
       if(!parts){partsPromise=loadParts();parts=await partsPromise}

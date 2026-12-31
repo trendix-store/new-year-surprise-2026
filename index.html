@@ -34,9 +34,16 @@
     button.disabled=true;
     status.textContent='';
     try{
-      var response=await fetch('vault.bin',{cache:'no-store'});
-      if(!response.ok)throw new Error('Could not load the surprise. Try again.');
-      var raw=new Uint8Array(await response.arrayBuffer());
+      var parts=await Promise.all(Array.from({length:26},function(_,index){
+        return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin',{cache:'no-store'}).then(function(response){
+          if(!response.ok)throw new Error('Could not load the surprise. Try again.');
+          return response.arrayBuffer();
+        });
+      }));
+      var total=parts.reduce(function(sum,part){return sum+part.byteLength},0);
+      var raw=new Uint8Array(total);
+      var cursor=0;
+      parts.forEach(function(part){raw.set(new Uint8Array(part),cursor);cursor+=part.byteLength});
       if(bytesToString(raw.subarray(0,8))!==magic)throw new Error('The surprise file is invalid.');
       var salt=raw.slice(8,24);
       var iv=raw.slice(24,36);

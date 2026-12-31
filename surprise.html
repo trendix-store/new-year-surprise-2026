@@ -455,8 +455,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(620px, 96%);
-      height: 94%;
+      width: min(760px, 98%);
+      height: 96%;
       transform: translate(-50%, -50%) translateZ(2px);
       backface-visibility: hidden;
       filter: drop-shadow(0 18px 20px rgba(0,0,0,.42));
@@ -607,10 +607,10 @@
       left: 50%;
       top: var(--photo-top);
       flex: none;
-      flex: 0 0 clamp(68px, 8.5vw, 84px);
-      width: clamp(68px, 8.5vw, 84px);
+      flex: 0 0 clamp(58px, 7vw, 72px);
+      width: clamp(58px, 7vw, 72px);
       min-height: 0;
-      height: clamp(60px, 7.5vw, 76px);
+      height: clamp(52px, 6.2vw, 64px);
       padding: 4px;
       border-width: 1px;
       border-radius: 4px;
@@ -1330,7 +1330,7 @@
       #gift .tree-photos { inset: 122px 0 178px; }
       #gift .tree-lights { inset: 108px 9% 155px; }
       #gift .glow-orb { width: 9px; }
-      #gift .tree-photo { flex-basis: 56px; width: 56px; height: 52px; padding: 3px; }
+      #gift .tree-photo { flex-basis: 48px; width: 48px; height: 44px; padding: 2px; }
       .memory-art { height: 170px; padding-inline: 6px; }
       .memory-art-icon { flex-basis: 42px; }
       .memory-art-badge { bottom: 6px; font-size: .72rem; }
@@ -1497,6 +1497,18 @@
                   <path d="M310 240 L148 418 L472 418 Z"/>
                   <path d="M310 325 L108 515 L512 515 Z"/>
                   <path d="M310 408 L92 590 L528 590 Z"/>
+                </g>
+                <g fill="none" stroke="#78b99a" stroke-width="10" stroke-linecap="round" opacity=".72">
+                  <path d="M310 128 Q270 128 228 182"/>
+                  <path d="M310 128 Q350 128 392 182"/>
+                  <path d="M310 205 Q238 205 190 270"/>
+                  <path d="M310 205 Q382 205 430 270"/>
+                  <path d="M310 290 Q210 290 148 360"/>
+                  <path d="M310 290 Q410 290 472 360"/>
+                  <path d="M310 380 Q190 380 108 455"/>
+                  <path d="M310 380 Q430 380 512 455"/>
+                  <path d="M310 470 Q176 470 92 535"/>
+                  <path d="M310 470 Q444 470 528 535"/>
                 </g>
                 <g fill="#76b794" opacity=".42">
                   <path d="M310 94 L310 235 L228 235 Z"/>
@@ -1990,8 +2002,8 @@
       let photoIndex = 0;
       if (decoratingTree) {
         const rowLayout = [1, 2, 3, 4, 4, 4, 4, 5, 5];
-        const rowTops = [12, 21, 31, 40, 49, 58, 67, 77, 87];
-        const rowSpans = [50, 110, 165, 220, 220, 220, 220, 260, 260];
+        const rowTops = [12, 21, 30, 39, 48, 57, 66, 76, 86];
+        const rowSpans = [42, 92, 145, 198, 198, 198, 198, 238, 238];
         const addMemoryPhoto = (source, index, container) => {
           const frame = document.createElement("div");
           frame.className = "tree-photo";

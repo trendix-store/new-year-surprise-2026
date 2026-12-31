@@ -58,7 +58,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),yearTransition=document.getElementById('year-transition');
   var iterations=600000,magic='MOOONV1!';
   function loadParts(){
-    return Promise.all(Array.from({length:13},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin').then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
+    return Promise.all(Array.from({length:26},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin').then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
   }
   var partsPromise=loadParts();
   var isUnlocking=false;

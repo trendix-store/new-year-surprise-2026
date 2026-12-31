@@ -47,8 +47,8 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
 <form id="unlock-form">
 <label class="sr-only" for="password">كلمة السر</label>
 <input id="password" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="&#1603;&#1604;&#1605;&#1577; &#1575;&#1604;&#1587;&#1585;" required>
-<button id="unlock-button" type="submit" aria-label="دخول">دخول 💞</button>
-<p class="gate-status" id="gate-status" role="status" aria-live="polite"></p>
+<button id="unlock-button" type="submit" aria-label="دخول" disabled>جاري التجهيز...</button>
+<p class="gate-status" id="gate-status" role="status" aria-live="polite">جاري تجهيز المفاجأة يا قلبي...</p>
 </form>
 </main>
 <section class="year-transition" id="year-transition" aria-label="الانتقال إلى عام 2027" hidden>
@@ -65,14 +65,15 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   function loadParts(){
     var cacheVersion='instant-entry-fixed-20261231';
     return Promise.all(Array.from({length:26},function(_,index){
-      var controller=new AbortController();
-      var timeout=setTimeout(function(){controller.abort()},20000);
-      return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion)+'&part='+String(index+1),{cache:'no-store',signal:controller.signal})
-        .then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})
-        .finally(function(){clearTimeout(timeout)});
+      return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion)+'&part='+String(index+1),{cache:'force-cache'})
+        .then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()});
     })).catch(function(){return null});
   }
   var partsPromise=loadParts();
+  partsPromise.then(function(parts){
+    if(parts){button.disabled=false;button.textContent='دخول 💞';status.textContent='';}
+    else{status.textContent='تعذر تجهيز المفاجأة، حدّثي الصفحة وحاولي مرة تانية.';}
+  });
   var isUnlocking=false;
   function decode(bytes){return new TextDecoder().decode(bytes)}
   function showYearTransition(){

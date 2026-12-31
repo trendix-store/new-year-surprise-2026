@@ -1,0 +1,2696 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مفاجأة لنسرين ❤️</title>
+  <style>
+    :root {
+      --cream: #fff4e2;
+      --gold: #efc66d;
+      --red: #7d1522;
+      --pine: #123d2a;
+      --ink: #321519;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.6) 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 30%, rgba(255,224,153,.65) 0 2px, transparent 3px),
+        radial-gradient(circle at top, rgba(239,198,109,.12), transparent 55%),
+        linear-gradient(160deg, #173b2a, #0b2119 68%, #351018);
+      background-size: 260px 260px, 220px 220px, auto, auto;
+      color: var(--cream);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    main {
+      width: min(760px, 100%);
+      margin: auto;
+      padding: 30px 16px 70px;
+    }
+
+    .welcome {
+      text-align: center;
+    }
+
+    .welcome[hidden] { display: none; }
+
+    .welcome {
+      width: 100%;
+      padding-top: 8px;
+      animation: reveal .8s ease both;
+    }
+
+    h1, h2, h3 { text-align: center; }
+
+    .new-year-banner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: 12px;
+      margin: 6px auto 22px;
+      padding: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(239,198,109,.7);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(239,198,109,.18), transparent 62%),
+        linear-gradient(145deg, rgba(18,61,42,.96), rgba(11,33,25,.94));
+      box-shadow: 0 14px 32px rgba(0,0,0,.3), inset 0 0 25px rgba(255,255,255,.025);
+      text-align: center;
+    }
+
+    .new-year-banner::before {
+      position: absolute;
+      top: 8px;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), #ffe58a, var(--pine), transparent);
+      content: "";
+    }
+
+    .new-year-decorations {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      line-height: 1;
+    }
+
+    .new-year-kicker {
+      margin: 0;
+      color: #ffe3a2;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .new-year-heading {
+      margin: 5px 0;
+      color: #ffe58a;
+      direction: ltr;
+      font-size: clamp(1.5rem, 6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255,229,138,.38);
+      white-space: nowrap;
+    }
+
+    .new-year-caption {
+      margin: 0;
+      color: rgba(255,244,226,.86);
+      font-size: .9rem;
+    }
+
+    .welcome > .together-card {
+      width: min(620px, 100%);
+      margin: 0 auto 24px;
+      padding: 22px 18px;
+    }
+
+    .welcome-tree-stage {
+      position: relative;
+      width: min(760px, 100%);
+      height: 560px;
+      margin: 8px auto 20px;
+    }
+
+    .welcome-tree-stage .tree {
+      width: 660px;
+      max-width: 100%;
+      height: 560px;
+      transform-origin: top center;
+    }
+
+    .welcome-tree-stage .tree-shape { inset: 22px 0 82px; }
+    .welcome-tree-stage .tier { height: 125px; }
+    .welcome-tree-stage .tier:nth-child(1) { top: 0; width: 190px; }
+    .welcome-tree-stage .tier:nth-child(2) { top: 72px; width: 330px; }
+    .welcome-tree-stage .tier:nth-child(3) { top: 148px; width: 450px; }
+    .welcome-tree-stage .tier:nth-child(4) { top: 225px; width: 620px; }
+    .welcome-tree-stage .tree-trunk { bottom: 8px; height: 100px; }
+    .welcome-tree-stage .garland-one { top: 145px; width: 180px; }
+    .welcome-tree-stage .garland-two { top: 220px; width: 300px; }
+    .welcome-tree-stage .garland-three { top: 325px; width: 430px; }
+    .welcome-tree-stage .tree-photos { inset: 38px 0 72px; }
+    .welcome-tree-stage .tree-lights { inset: 40px 7% 82px; }
+    .welcome-tree-stage .tree-decorations { display: none; }
+    .welcome-tree-stage .tree-gifts { bottom: 2px; }
+    .welcome-tree-stage .tree-star { top: -32px; }
+
+    .welcome-tree-stage .tree-row {
+      gap: 16px;
+    }
+
+    .welcome-tree-stage .tree-photo {
+      flex-basis: 104px;
+      width: 104px;
+      min-height: 88px;
+      padding: 7px;
+    }
+
+    .welcome-tree-stage .tree-photo img {
+      height: 72px;
+    }
+
+    .journey { display: none; width: 100%; animation: reveal .6s ease both; }
+    .journey.active { display: block; }
+    .journey-title { margin: 8px 0; color: var(--gold); font-size: clamp(1.7rem, 6vw, 2.4rem); }
+    .journey-subtitle { margin: 0 auto 12px; color: rgba(255,244,226,.82); line-height: 1.8; text-align: center; }
+
+    .memory-game-invitation,
+    .romantic-quiz,
+    .quiz-complete {
+      margin: 22px 0;
+      padding: 20px;
+      border: 1px solid rgba(239,198,109,.65);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(18,61,42,.92), rgba(0,0,0,.28));
+      text-align: center;
+    }
+
+    .memory-game-invitation[hidden],
+    .romantic-quiz[hidden],
+    .quiz-complete[hidden] { display: none; }
+
+    .quiz-progress { margin: 0; color: var(--gold); font-weight: 700; }
+    .quiz-question { margin: 14px 0; color: var(--cream); }
+
+    .quiz-response {
+      display: block;
+      width: min(620px, 100%);
+      min-height: 130px;
+      margin: 18px auto;
+      padding: 14px 16px;
+      border: 1px solid rgba(239,198,109,.48);
+      border-radius: 14px;
+      background: rgba(255,244,226,.96);
+      color: var(--ink);
+      font: 1rem/1.8 Tahoma, Arial, sans-serif;
+      resize: vertical;
+    }
+
+    .quiz-response:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .quiz-response::placeholder { color: #806d61; }
+
+    .quiz-answer-summary {
+      display: grid;
+      gap: 12px;
+      max-width: 620px;
+      margin: 18px auto;
+      text-align: right;
+    }
+
+    .quiz-answer-summary article {
+      padding: 14px;
+      border: 1px solid rgba(239,198,109,.4);
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+    }
+
+    .quiz-answer-summary h3 { margin: 0 0 8px; color: var(--gold); text-align: right; }
+    .quiz-answer-summary p { margin: 0; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .quiz-answer-summary article,
+    .quiz-complete > h2 {
+      color: var(--cream);
+    }
+
+    .quiz-response:focus-visible,
+    .quiz-next:focus-visible { outline: 3px solid #fff4e2; outline-offset: 3px; }
+
+    .quiz-feedback { min-height: 1.5em; margin: 8px 0; color: #ffe3a2; font-weight: 700; }
+    .quiz-next[hidden] { display: none; }
+    .quiz-next:disabled { opacity: .48; cursor: default; }
+
+    .welcome .together-icon { font-size: 1.5rem; }
+    .welcome .together-title { font-size: 1.08rem; }
+    .welcome .together-date { font-size: .9rem; }
+    .welcome .together-counter { margin: 12px auto 6px; gap: 6px; }
+    .welcome .counter-unit { min-height: 66px; }
+    .welcome .counter-value { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+    .welcome .counter-label { font-size: .75rem; }
+    .welcome .together-caption { margin-top: 6px; font-size: .9rem; }
+    .welcome .together-forever { margin-top: 8px; font-size: .9rem; }
+
+    .enter-surprise-card {
+      margin: 28px 0 10px;
+      padding: 24px 18px;
+      border: 1px solid rgba(239,198,109,.7);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(239,198,109,.13), transparent 60%),
+        linear-gradient(145deg, rgba(18,61,42,.95), rgba(0,0,0,.3));
+      box-shadow: 0 14px 32px rgba(0,0,0,.3);
+      text-align: center;
+    }
+
+    .surprise-button {
+      min-width: min(420px, 100%);
+      margin-top: 10px;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #318253, #123b29);
+      color: white;
+      padding: 15px 22px;
+      font: 700 1.05rem Tahoma, Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 20px rgba(239,198,109,.14);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .surprise-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.4), 0 0 26px rgba(239,198,109,.3);
+    }
+
+    .surprise-button:focus-visible {
+      outline: 3px solid #fff4e2;
+      outline-offset: 4px;
+    }
+
+    .gift { display: none; width: 100%; animation: reveal .9s ease both; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift-title {
+      color: var(--gold);
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      text-align: center;
+      margin: 10px 0 18px;
+      text-shadow: 0 4px 16px rgba(0,0,0,.35);
+    }
+
+    .tree-stage {
+      position: relative;
+      width: min(1080px, 100%);
+      margin: 12px auto 20px;
+      perspective: 1100px;
+      perspective-origin: 50% 44%;
+    }
+
+    .tree {
+      position: relative;
+      width: min(1000px, 100%);
+      height: 980px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+    }
+
+    .tree-shape { position: absolute; inset: 30px 0 105px; }
+
+    .tier {
+      position: absolute;
+      left: 50%;
+      height: 170px;
+      transform: translateX(-50%);
+      clip-path: polygon(50% 0,58% 20%,72% 18%,66% 38%,84% 38%,75% 57%,96% 58%,80% 78%,100% 100%,50% 89%,0 100%,20% 78%,4% 58%,25% 57%,16% 38%,34% 38%,28% 18%,42% 20%);
+      background:
+        radial-gradient(ellipse at 24% 32%, #60a968 0 4%, transparent 5%),
+        radial-gradient(ellipse at 68% 40%, #397f4c 0 5%, transparent 6%),
+        radial-gradient(ellipse at 43% 61%, #286b3d 0 6%, transparent 7%),
+        radial-gradient(ellipse at 76% 75%, #4b9456 0 5%, transparent 6%),
+        repeating-linear-gradient(118deg, rgba(155,201,133,.13) 0 2px, transparent 2px 8px),
+        linear-gradient(145deg, #43945d, #1b603b 56%, #092c1d);
+      box-shadow: inset 22px 10px 28px rgba(179,226,162,.27), inset -24px -16px 30px rgba(0,25,15,.67);
+    }
+
+    .tier:nth-child(1) { top: 0; width: 245px; z-index: 4; }
+    .tier:nth-child(2) { top: 98px; width: 370px; z-index: 3; }
+    .tier:nth-child(3) { top: 200px; width: 495px; z-index: 2; }
+    .tier:nth-child(4) { top: 305px; width: 620px; z-index: 1; }
+
+    .tree-trunk {
+      position: absolute;
+      z-index: 0;
+      bottom: 15px;
+      left: 50%;
+      width: 52px;
+      height: 135px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #4b2518, #95623a, #3a1c13);
+      border-radius: 8px;
+    }
+
+    .tree-star {
+      position: absolute;
+      z-index: 8;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffe58a;
+      font-size: 54px;
+      text-shadow: 0 0 24px #ffd65b;
+      animation: starGlow .8s alternate infinite;
+    }
+
+    @keyframes starGlow { to { transform: translateX(-50%) scale(1.13) rotate(7deg); } }
+
+    .garland {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      height: 34px;
+      border-bottom: 4px dotted #ffe18a;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 0 7px #ffd65b);
+    }
+
+    .garland-one { top: 200px; width: 230px; }
+    .garland-two { top: 310px; width: 370px; }
+    .garland-three { top: 425px; width: min(520px,96%); }
+
+    .tree-photos {
+      position: absolute;
+      z-index: 7;
+      inset: 48px 0 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tree-rotor {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      animation: turning-gift-tree 32s linear infinite;
+    }
+
+    .tree.is-decorating .tree-rotor {
+      animation: none;
+      transform: rotateY(0deg);
+    }
+
+    #gift .tree-rotor {
+      animation: none;
+      transform: none;
+    }
+
+    @keyframes turning-gift-tree {
+      to { transform: rotateY(360deg); }
+    }
+
+    .tree-reference-artwork {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    #gift .tree-reference-artwork::before {
+      content: none;
+    }
+
+    #gift .tree-reference-artwork::after {
+      content: none;
+    }
+
+    .tree-reference-face {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(0,0,0,.4));
+      backface-visibility: hidden;
+    }
+
+    #gift .tree-reference-face {
+      display: none;
+    }
+
+    .stylized-tree-face {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(620px, 96%);
+      height: 94%;
+      transform: translate(-50%, -50%) translateZ(2px);
+      backface-visibility: hidden;
+      filter: drop-shadow(0 18px 20px rgba(0,0,0,.42));
+    }
+
+    .stylized-tree-back { transform: translate(-50%, -50%) rotateY(180deg) translateZ(2px); }
+    #gift .stylized-tree-back { display: none; }
+
+    .tree-reference-front { transform: translate(-50%, -50%) translateZ(1px); }
+    .tree-reference-back { transform: translate(-50%, -50%) rotateY(180deg) translateZ(1px); }
+
+    #gift .tree-photos {
+      inset: 96px 0 128px;
+      display: block;
+      transform: translateZ(10px);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    #gift .tree-photos-back { transform: rotateY(180deg) translateZ(10px); }
+    #gift .tree-photos-back { display: none; }
+
+    #gift .tree-decorations {
+      inset: 34px 0 150px;
+      transform: translateZ(17px);
+      backface-visibility: hidden;
+    }
+
+    #gift .tree-decorations-back { transform: rotateY(180deg) translateZ(17px); }
+
+    #gift .tree-lights {
+      z-index: 8;
+      display: block;
+      inset: 64px 12% 128px;
+      transform: translateZ(14px);
+      backface-visibility: hidden;
+    }
+
+    #gift .tree-lights-back { transform: rotateY(180deg) translateZ(14px); }
+
+    #gift .glow-orb {
+      position: absolute;
+      width: clamp(10px, 1.5vw, 16px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff8df 0 12%, var(--orb-color) 46%, #5b2130 100%);
+      box-shadow: 0 0 7px 2px var(--orb-glow), inset -2px -2px 3px rgba(0,0,0,.3);
+      animation: twinkle var(--twinkle-speed, 1s) alternate infinite;
+      pointer-events: none;
+    }
+
+    #gift .glow-orb:nth-child(4n + 1) { --orb-color: #ffd35c; --orb-glow: #ffe28a; }
+    #gift .glow-orb:nth-child(4n + 2) { --orb-color: #f04e69; --orb-glow: #ff8291; }
+    #gift .glow-orb:nth-child(4n + 3) { --orb-color: #52d9a1; --orb-glow: #8dffd0; }
+    #gift .glow-orb:nth-child(4n) { --orb-color: #78caff; --orb-glow: #b7e7ff; }
+
+    .tree-decorations {
+      position: absolute;
+      z-index: 8;
+      inset: 55px 8% 125px;
+      pointer-events: none;
+    }
+
+    .placed-decoration {
+      position: absolute;
+      font-size: 27px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,.6));
+      transform: translate(-50%, -50%);
+      animation: reveal .3s ease both;
+    }
+
+    .placed-decoration.photo-decoration {
+      width: 78px;
+      height: 70px;
+      padding: 5px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      background: var(--cream);
+      box-shadow: 0 8px 16px rgba(0,0,0,.5);
+    }
+
+    .placed-decoration.photo-decoration img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .placed-decoration.santa-decoration,
+    .placed-decoration.bell-decoration {
+      font-size: 38px;
+    }
+
+    .placed-decoration.extra-decoration {
+      font-size: 34px;
+    }
+
+    .decoration-option.extra-decoration-option {
+      width: 64px;
+      min-width: 64px;
+      height: 64px;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 28px;
+    }
+
+    .decoration-option.extra-decoration-option::after {
+      display: block;
+      font-size: .66rem;
+      line-height: 1;
+    }
+
+    .decoration-option[data-decoration="🔴"]::after { content: "كرة حمراء"; }
+    .decoration-option[data-decoration="⭐"]::after { content: "نجمة"; }
+    .decoration-option[data-decoration="🍭"]::after { content: "عكازة"; }
+    .decoration-option[data-decoration="🎀"]::after { content: "فيونكة"; }
+    .decoration-option[data-decoration="🎁"]::after { content: "هدية"; }
+
+    .decoration-option[draggable="true"] {
+      cursor: grab;
+    }
+
+    .decoration-option[draggable="true"]:active {
+      cursor: grabbing;
+    }
+
+    .tree-row { display: flex; justify-content: center; gap: 8px; width: 100%; }
+
+    .tree-photo {
+      flex: 0 1 88px;
+      width: 88px;
+      min-height: 78px;
+      padding: 5px 5px 7px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 7px;
+      box-shadow: 0 7px 14px rgba(0,0,0,.55);
+      color: var(--red);
+      font-size: 26px;
+    }
+
+    #gift .tree-photo {
+      position: absolute;
+      left: 50%;
+      top: var(--photo-top);
+      flex: none;
+      flex: 0 0 clamp(68px, 8.5vw, 84px);
+      width: clamp(68px, 8.5vw, 84px);
+      min-height: 0;
+      height: clamp(60px, 7.5vw, 76px);
+      padding: 4px;
+      border-width: 1px;
+      border-radius: 4px;
+      box-shadow: 0 3px 7px rgba(0,0,0,.62);
+      transform-origin: 50% 50%;
+      transform: translate(-50%, -50%) translateX(var(--photo-lateral)) translateZ(26px) rotateZ(var(--photo-tilt));
+      backface-visibility: visible;
+      transform-style: flat;
+      transition: transform .35s ease;
+    }
+
+    #gift .tree-photo::before {
+      position: absolute;
+      z-index: 3;
+      top: -8px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border: 1.5px solid #4f351d;
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(135deg, #fff6ca 0 28%, #e6c96b 55%, #9a742e 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,.55);
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    #gift .tree-photo::after {
+      position: absolute;
+      z-index: 2;
+      top: -3px;
+      left: 50%;
+      width: 1px;
+      height: 6px;
+      background: #4f351d;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    #gift .tree-photo img {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .tree-photo img { display: block; width: 100%; height: 66px; object-fit: cover; border-radius: 2px; }
+
+    .tree-lights { position: absolute; z-index: 6; inset: 55px 8% 125px; pointer-events: none; }
+
+    .bulb {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffe58a;
+      box-shadow: 0 0 10px 4px #ffe58a;
+      animation: twinkle .8s alternate infinite;
+    }
+
+    .bulb:nth-child(3n) { background: #ff6172; box-shadow: 0 0 10px 4px #ff6172; }
+    .bulb:nth-child(3n + 1) { background: #8ff0c6; box-shadow: 0 0 10px 4px #8ff0c6; }
+
+    .ornament {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border: 1px solid #fff4d0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%,#fff8cc,#d52d45 48%,#6f1020);
+      box-shadow: 0 0 9px #ffdf87aa;
+    }
+
+    .ornament:nth-child(4n) { background: radial-gradient(circle at 30% 25%,#fff8cc,#f3cb62 48%,#9b681d); }
+    .ornament:nth-child(4n + 1) { background: radial-gradient(circle at 30% 25%,#eaffd8,#54bc7b 48%,#125532); }
+
+    @keyframes twinkle { to { opacity: .35; transform: scale(.7); } }
+
+    .tree-gifts { position: absolute; z-index: 9; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
+
+    .present {
+      width: 55px;
+      height: 47px;
+      background: #a62238;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 7px 12px rgba(0,0,0,.55);
+    }
+
+    .present:nth-child(2) { height: 59px; background: #c49b43; }
+    .present::before { content: ""; display: block; width: 8px; height: 100%; margin: auto; background: #fff0c8; }
+
+    .together-card {
+      position: relative;
+      overflow: hidden;
+      margin: 28px 0;
+      padding: 26px 20px;
+      border: 1px solid rgba(239,198,109,.72);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(239,198,109,.17), transparent 58%),
+        linear-gradient(145deg, rgba(18,61,42,.96), rgba(20,35,26,.94));
+      box-shadow: 0 16px 38px rgba(0,0,0,.32), inset 0 0 32px rgba(255,255,255,.025);
+      text-align: center;
+    }
+
+    .together-card::before,
+    .together-card::after {
+      position: absolute;
+      color: rgba(255,229,138,.18);
+      font-size: 56px;
+      pointer-events: none;
+    }
+
+    .together-card::before { top: 10px; right: 16px; content: "❄"; }
+    .together-card::after { bottom: 8px; left: 18px; content: "✦"; }
+
+    .together-icon { margin: 0; font-size: 2rem; }
+    .together-title { margin: 5px 0; color: #ffe3a2; font-size: 1.25rem; }
+    .together-date { margin: 0; color: rgba(255,244,226,.82); }
+
+    .together-counter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      width: min(480px, 100%);
+      margin: 18px auto 10px;
+      direction: rtl;
+    }
+
+    .counter-unit {
+      display: flex;
+      min-height: 78px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid rgba(239,198,109,.35);
+      border-radius: 14px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .counter-value {
+      color: #ffe58a;
+      font-size: clamp(1.5rem, 7vw, 2.2rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(255,229,138,.22);
+    }
+
+    .counter-label { color: rgba(255,244,226,.82); font-size: .82rem; }
+    .together-caption { margin: 10px 0 0; color: var(--cream); font-size: 1.05rem; }
+    .together-forever { margin: 14px 0 0; color: #ffc0c9; font-weight: 700; }
+
+    .back-button {
+      display: block;
+      margin: 0 auto 18px;
+      padding: 9px 16px;
+      border: 1px solid rgba(239,198,109,.55);
+      border-radius: 999px;
+      background: rgba(0,0,0,.18);
+      color: var(--cream);
+      font: 700 .95rem Tahoma, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .surprise-instructions {
+      margin: 0 auto 14px;
+      color: #ffe3a2;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .decoration-tools { margin: 0 auto 12px; text-align: center; }
+
+    .decoration-prompt {
+      margin: 0 0 10px;
+      color: var(--cream);
+      font-size: .92rem;
+    }
+
+    .decoration-palette {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .photo-picker {
+      display: none;
+      grid-template-columns: repeat(6, minmax(54px, 1fr));
+      gap: 8px;
+      max-width: 620px;
+      max-height: min(52vh, 360px);
+      margin: 10px auto 14px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 10px;
+      border: 1px solid rgba(239,198,109,.35);
+      border-radius: 14px;
+      background: rgba(0,0,0,.16);
+    }
+
+    .photo-picker.active { display: grid; }
+
+    .photo-picker-option {
+      height: 70px;
+      padding: 4px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: var(--cream);
+      cursor: pointer;
+    }
+
+    .photo-picker-option img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .photo-picker-option[aria-pressed="true"] {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(239,198,109,.28);
+    }
+
+    .gift-tree-string-lights {
+      position: absolute;
+      z-index: 10;
+      inset: 55px 8% 125px;
+      pointer-events: none;
+    }
+
+    .gift-tree-string-lights.hidden-lights { display: none; }
+
+    .gift-tree-string-lights i {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffe58a;
+      box-shadow: 0 0 9px 3px rgba(255,229,138,.9), 0 0 18px rgba(255,202,81,.45);
+      animation: giftLightTwinkle 1.1s ease-in-out infinite alternate;
+    }
+
+    .gift-tree-string-lights i:nth-child(3n) {
+      background: #ff7185;
+      box-shadow: 0 0 9px 3px rgba(255,113,133,.85);
+      animation-delay: -.35s;
+    }
+
+    .gift-tree-string-lights i:nth-child(3n + 1) {
+      background: #ffe58a;
+      box-shadow: 0 0 9px 3px rgba(255,229,138,.9);
+      animation-delay: -.7s;
+    }
+
+    .gift-tree-string-lights i:nth-child(3n + 2) {
+      background: #8ff0c6;
+      box-shadow: 0 0 9px 3px rgba(143,240,198,.85);
+      animation-delay: -.15s;
+    }
+
+    #gift .gift-tree-string-lights {
+      inset: 58px 8% 118px;
+    }
+
+    @media (max-width: 480px) {
+      #gift .gift-tree-string-lights {
+        inset: 48px 4% 95px;
+      }
+    }
+
+    @keyframes giftLightTwinkle {
+      0% { opacity: .45; transform: scale(.72); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes treeLightPulse {
+      to { opacity: .62; transform: translate(-50%, -50%) scale(.92); }
+    }
+
+    .decoration-option {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border: 1px solid rgba(239,198,109,.52);
+      border-radius: 14px;
+      background: rgba(0,0,0,.2);
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+
+    .decoration-option:hover { transform: translateY(-2px); }
+    .decoration-option[aria-pressed="true"] { border-color: var(--gold); background: rgba(239,198,109,.2); box-shadow: 0 0 14px rgba(239,198,109,.25); }
+    .decoration-option:focus-visible, .back-button:focus-visible { outline: 3px solid #fff4e2; outline-offset: 3px; }
+    .decoration-option[data-decoration="🎅"]::after,
+    .decoration-option[data-decoration="🔔"]::after,
+    .decoration-option.extra-decoration-option::after {
+      display: block;
+      font-size: .68rem;
+      line-height: 1;
+    }
+    .decoration-option[data-decoration="🎅"]::after { content: "بابا نويل"; }
+    .decoration-option[data-decoration="🔔"]::after { content: "جرس"; }
+
+    .decoration-status { min-height: 1.5em; margin: 8px 0 0; color: rgba(255,244,226,.78); font-size: .82rem; }
+
+    .clear-decorations {
+      margin-top: 8px;
+      border: 0;
+      background: transparent;
+      color: #ffe3a2;
+      font: .82rem Tahoma, Arial, sans-serif;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .clear-decorations:disabled { opacity: .45; cursor: default; }
+
+    .tree.is-decorating { cursor: crosshair; }
+
+    .love-message-button {
+      display: block;
+      position: relative;
+      width: 150px;
+      height: 96px;
+      margin: 18px auto 10px;
+      padding: 0;
+      border: 2px solid #d7b66f;
+      border-radius: 10px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.5), transparent 35%),
+        #fff4df;
+      color: var(--red);
+      font: 700 .82rem Tahoma, Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      overflow: hidden;
+    }
+
+    .love-message-button::before {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(145deg, #ffe7b9, #efc66d);
+      content: "";
+      opacity: .85;
+    }
+
+    .love-message-button::after {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 75px;
+      height: 75px;
+      border-right: 2px solid rgba(125,21,34,.35);
+      border-bottom: 2px solid rgba(125,21,34,.35);
+      background: #fff2d8;
+      content: "";
+      transform: translate(-50%, -68%) rotate(45deg);
+    }
+
+    .love-envelope-label {
+      position: absolute;
+      z-index: 2;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      text-align: center;
+      text-shadow: 0 1px 0 white;
+    }
+
+    .love-message-button[hidden] { display: none; }
+
+    .love-message-button:focus-visible { outline: 3px solid #fff4e2; outline-offset: 3px; }
+
+    .love-message-modal {
+      position: fixed;
+      z-index: 40;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5,18,12,.72);
+      backdrop-filter: blur(7px);
+    }
+
+    .love-message-modal[hidden] { display: none; }
+
+    .love-message-card {
+      position: relative;
+      width: min(680px, 100%);
+      max-height: 82vh;
+      overflow: auto;
+      padding: 32px 26px 28px;
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(239,198,109,.24), transparent 48%),
+        var(--cream);
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.9;
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+
+    .love-message-card h2 { margin: 0 0 14px; color: var(--red); font-size: clamp(1.5rem, 6vw, 2.2rem); }
+    .love-message-card p { margin: 0; font-size: clamp(.98rem, 3vw, 1.12rem); }
+    .love-message-card .love-ending {
+      margin-top: 22px;
+      color: var(--red);
+      font-size: clamp(2.2rem, 11vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      text-shadow: 0 5px 16px rgba(125,21,34,.16);
+    }
+
+    .love-message-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(125,21,34,.25);
+      border-radius: 50%;
+      background: rgba(125,21,34,.08);
+      color: var(--red);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .memories-title { color: var(--gold); text-align: center; }
+
+    .memory-year {
+      grid-column: 1 / -1;
+      margin: 24px 0 0;
+      color: #ffe3a2;
+      font-size: 1.25rem;
+      text-align: right;
+    }
+
+    .month-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .month-list.has-open-month .memory-month[open] {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+    .month-list.has-open-month .memory-month:not([open]) { display: none; }
+    .month-list.has-open-month .memory-year:not(.active-year) { display: none; }
+
+    .memory-month.single-month-year {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, 320px);
+    }
+
+    .memory-month {
+      overflow: hidden;
+      border: 1px solid rgba(239,198,109,.47);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(239,198,109,.12), rgba(18,61,42,.82));
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .memory-month:not([open]):hover {
+      border-color: var(--gold);
+      box-shadow: 0 14px 28px rgba(0,0,0,.32);
+    }
+
+    .memory-month[open] {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(239,198,109,.18), rgba(18,61,42,.9));
+      box-shadow: 0 12px 28px rgba(0,0,0,.32), 0 0 18px rgba(239,198,109,.1);
+    }
+
+    .memory-month > summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 210px;
+      padding: 24px 16px;
+      color: var(--cream);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      text-align: center;
+    }
+
+    .memory-month > summary::-webkit-details-marker { display: none; }
+    .memory-month > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; border-radius: 16px; }
+    .memory-month[open] > summary { border-bottom: 1px solid rgba(239,198,109,.25); }
+
+    .month-badge {
+      display: block;
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .month-name { color: var(--cream); font-size: 1.2rem; }
+
+    .month-info { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+
+    .month-entry-list { padding: 0 12px 12px; }
+
+    .month-empty { padding: 8px; color: rgba(255,244,226,.75); text-align: center; }
+
+    .memory-card {
+      margin: 12px 0;
+      padding: 16px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 14px 35px rgba(0,0,0,.28);
+    }
+
+    .memory-card.memory-story {
+      background: linear-gradient(145deg, #fff4e2, #ffebd4);
+    }
+
+    .memory-card h3 { margin: 0 0 8px; color: var(--red); text-align: right; }
+    .memory-card time { display: block; margin-top: 4px; color: #80502b; }
+    .memory-card p { line-height: 1.9; white-space: pre-wrap; }
+
+    .memory-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      height: 196px;
+      margin: 12px 0;
+      padding: 14px 10px;
+      overflow: hidden;
+      border: 1px solid rgba(185,139,74,.6);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.2), transparent 47%),
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 78%, rgba(255,255,255,.2) 0 2px, transparent 3px),
+        linear-gradient(135deg, var(--art-start), var(--art-end));
+      box-shadow: inset 0 0 28px rgba(255,255,255,.12);
+    }
+
+    .memory-art.memory-art-photo {
+      display: block;
+      height: auto;
+      min-height: 0;
+      padding: 0;
+      background: rgba(36,22,34,.5);
+      box-shadow: 0 8px 20px rgba(0,0,0,.24);
+    }
+
+    .memory-art-photo::before,
+    .memory-art-photo::after { display: none; }
+
+    .memory-art-real-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      border-radius: 15px;
+      object-fit: contain;
+    }
+
+    .memory-art.memory-art-large-photo {
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .memory-art-real-photo-large {
+      width: min(100%, 520px);
+      max-height: none;
+      margin: 0 auto;
+    }
+
+    .memory-art-real-photo-full {
+      width: min(100%, 620px);
+      max-height: none;
+      margin: 0 auto;
+    }
+
+    .memory-art-photo-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .memory-video {
+      display: block;
+      width: min(100%, 520px);
+      max-height: 70vh;
+      margin: 14px auto 0;
+      border-radius: 14px;
+      background: #1b121a;
+      box-shadow: 0 8px 20px rgba(0,0,0,.24);
+    }
+
+    .memory-art::before,
+    .memory-art::after {
+      position: absolute;
+      color: rgba(255,255,255,.42);
+      font-size: 26px;
+      pointer-events: none;
+    }
+
+    .memory-art::before { top: 9px; right: 12px; content: "✦"; }
+    .memory-art::after { bottom: 8px; left: 14px; content: "✧"; }
+
+    .memory-art-icon {
+      z-index: 1;
+      flex: 0 1 58px;
+      color: white;
+      font-size: clamp(25px, 8vw, 42px);
+      line-height: 1.2;
+      text-align: center;
+      filter: drop-shadow(0 3px 5px rgba(30,14,20,.4));
+    }
+
+    .memory-art-portrait {
+      z-index: 1;
+      flex: 0 0 clamp(112px, 36vw, 144px);
+      width: clamp(112px, 36vw, 144px);
+      height: clamp(112px, 36vw, 144px);
+      padding: 5px;
+      border: 2px solid #fff0c4;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe8a3, #c28a3b 55%, #7d1522);
+      box-shadow: 0 8px 18px rgba(20,10,14,.42), 0 0 18px rgba(255,231,171,.34);
+    }
+
+    .memory-art-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(255,255,255,.88);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .memory-art-center-emoji {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      flex: 0 0 clamp(112px, 36vw, 144px);
+      width: clamp(112px, 36vw, 144px);
+      height: clamp(112px, 36vw, 144px);
+      border: 2px solid #fff0c4;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.42), transparent 24%),
+        linear-gradient(145deg, rgba(255,232,163,.92), rgba(194,138,59,.88) 55%, rgba(125,21,34,.9));
+      box-shadow: 0 8px 18px rgba(20,10,14,.42), 0 0 18px rgba(255,231,171,.34);
+      font-size: clamp(54px, 16vw, 76px);
+      line-height: 1;
+    }
+
+    .memory-art-badge {
+      position: absolute;
+      z-index: 2;
+      right: 50%;
+      bottom: 8px;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      padding: 4px 12px;
+      border: 1px solid rgba(255,240,196,.65);
+      border-radius: 999px;
+      background: rgba(39,21,27,.76);
+      color: #fff4e2;
+      font-size: .78rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transform: translateX(50%);
+    }
+
+    .ending {
+      margin: 28px 0 10px;
+      text-align: center;
+      color: #ffe1a0;
+      font-size: 1.45rem;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      main { padding-inline: 10px; }
+      .welcome > .together-card { padding: 16px 10px; }
+      .welcome .together-counter { gap: 5px; }
+      .welcome .counter-unit { min-height: 60px; }
+      .decoration-option { width: 44px; height: 44px; }
+      .tree { height: 760px; }
+      #gift .tree { height: 820px; }
+      #gift .tree-stage { width: 100%; }
+      .tree-shape { inset: 36px 0 100px; }
+      .tier { height: 150px; }
+      .tier:nth-child(1) { top: 0; width: 58%; }
+      .tier:nth-child(2) { top: 85px; width: 72%; }
+      .tier:nth-child(3) { top: 175px; width: 86%; }
+      .tier:nth-child(4) { top: 270px; width: 100%; }
+      .tree-photos { inset: 55px 0 112px; }
+      .tree-photo { flex-basis: 70px; width: 70px; min-height: 65px; padding: 4px; }
+      .tree-photo img { height: 54px; }
+      #gift .tree-photos { inset: 122px 0 178px; }
+      #gift .tree-lights { inset: 108px 9% 155px; }
+      #gift .glow-orb { width: 9px; }
+      #gift .tree-photo { flex-basis: 56px; width: 56px; height: 52px; padding: 3px; }
+      .memory-art { height: 170px; padding-inline: 6px; }
+      .memory-art-icon { flex-basis: 42px; }
+      .memory-art-badge { bottom: 6px; font-size: .72rem; }
+      .garland-one { top: 180px; width: 50%; }
+      .garland-two { top: 280px; width: 72%; }
+      .garland-three { top: 385px; width: 96%; }
+      .month-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .memory-month > summary { min-height: 170px; padding: 18px 10px; }
+      .month-badge { font-size: 2.4rem; }
+      .month-name { font-size: 1.05rem; }
+      .new-year-banner { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 5px; padding: 18px 10px; }
+      .new-year-decorations { font-size: 1.35rem; gap: 10px; }
+      .new-year-heading { font-size: clamp(1.15rem, 5.3vw, 1.6rem); letter-spacing: .04em; }
+      .new-year-kicker { font-size: .62rem; }
+      .new-year-caption { font-size: .78rem; }
+      .welcome-tree-stage { height: 455px; }
+      .welcome-tree-stage .tree { width: 520px; height: 455px; }
+      .welcome-tree-stage .tier:nth-child(1) { width: 160px; }
+      .welcome-tree-stage .tier:nth-child(2) { width: 275px; }
+      .welcome-tree-stage .tier:nth-child(3) { width: 370px; }
+      .welcome-tree-stage .tier:nth-child(4) { width: 500px; }
+      .welcome-tree-stage .garland-three { width: 370px; }
+      .welcome-tree-stage .tree-row { gap: 8px; }
+      .welcome-tree-stage .tree-photo { flex-basis: 74px; width: 74px; min-height: 64px; }
+      .welcome-tree-stage .tree-photo img { height: 52px; }
+      .photo-picker { grid-template-columns: repeat(3, minmax(54px, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+  <audio id="welcome-song" preload="auto" loop>
+    <source src="Makany El Sah مكاني الصح (Oriental Maqsoum مقسوم شرقي Re-Arrangement) – Tamer Ashour تامر عاشور(MP3_160K).mp3" type="audio/mpeg">
+  </audio>
+  <audio id="tree-song" preload="auto" loop>
+    <source src="Ramy Sabry - Kol Sana [Official Lyrics Video] _ رامي صبري - كل سنة(MP3_160K).mp3" type="audio/mpeg">
+  </audio>
+  <main>
+    <section class="welcome" id="welcome">
+      <div class="new-year-banner">
+        <div class="new-year-decorations" aria-hidden="true"><span>🎅</span><span>🎁</span></div>
+        <div>
+          <p class="new-year-kicker" dir="ltr">✨ MERRY CHRISTMAS ✨</p>
+          <h1 class="new-year-heading" dir="ltr">HAPPY NEW YEAR</h1>
+          <p class="new-year-caption">كل سنة وإنتِ أحلى بداية وأجمل حكاية ❤️</p>
+        </div>
+        <div class="new-year-decorations" aria-hidden="true"><span>🎄</span><span>❄️</span></div>
+      </div>
+      <div class="welcome-tree-stage" aria-label="شجرة كريسماس بذكرياتنا">
+        <div class="tree" id="welcome-tree">
+          <div class="tree-star">★</div>
+          <div class="tree-shape">
+            <i class="tier"></i><i class="tier"></i><i class="tier"></i><i class="tier"></i>
+          </div>
+          <div class="tree-trunk"></div>
+          <div class="garland garland-one"></div>
+          <div class="garland garland-two"></div>
+          <div class="garland garland-three"></div>
+          <div class="tree-lights" id="welcome-tree-lights"></div>
+          <div class="tree-photos" id="welcome-tree-photos"></div>
+          <div class="tree-gifts">
+            <i class="present"></i><i class="present"></i><i class="present"></i>
+          </div>
+        </div>
+      </div>
+      <section class="together-card" aria-labelledby="together-title">
+        <p class="together-icon" aria-hidden="true">🎄 💞 🎅</p>
+        <h1 class="together-title" id="together-title">حكايتنا بدأت يوم 4 نوفمبر 2024</h1>
+        <p class="together-date">ومن اليوم ده وإحنا بنكتب أحلى حكاية سوا</p>
+        <div class="together-counter" role="timer" aria-label="مدة علاقتنا">
+          <div class="counter-unit"><span class="counter-value" id="counter-days">—</span><span class="counter-label">يوم</span></div>
+          <div class="counter-unit"><span class="counter-value" id="counter-hours">—</span><span class="counter-label">ساعة</span></div>
+          <div class="counter-unit"><span class="counter-value" id="counter-minutes">—</span><span class="counter-label">دقيقة</span></div>
+          <div class="counter-unit"><span class="counter-value" id="counter-seconds">—</span><span class="counter-label">ثانية</span></div>
+        </div>
+        <p class="together-caption">وكل ثانية وإنتِ أجمل حاجة في حياتي ❤️</p>
+        <p class="together-forever">وده لسه أول الحكاية... وللأبد مكملين ♾️</p>
+      </section>
+
+      <section class="enter-surprise-card">
+        <h2>تعالي نفتكر أحلى ذكرياتنا سوا يا قلبي 💞</h2>
+        <p>اختاري الشهر اللي تحبي نفتكره سوا ❤️</p>
+        <button class="surprise-button" id="show-memories" type="button">شوفي ذكرياتنا 💞</button>
+      </section>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <button class="back-button" id="journey-back" type="button">↩ الرجوع لصفحة الترحيب</button>
+      <h1 class="journey-title" id="journey-title">ذكرياتنا الحلوة سوا ❤️</h1>
+      <p class="journey-subtitle">اختاري الشهر اللي تحبي تفتحيه وتسترجعي أحلى لحظاتنا.</p>
+      <div class="month-list" id="memories"></div>
+      <section class="memory-game-invitation" id="quiz-invitation">
+        <h2>لسه مخلصناش يا حبيبتي 💞</h2>
+        <p>تعالي نلعب لعبة صغيرة 💌 جاوبي على 4 أسئلة من قلبك، وبعدها نزيّن الشجرة سوا 🎄</p>
+        <button class="surprise-button" id="start-romantic-quiz" type="button">يلا نلعب 💌</button>
+      </section>
+      <section class="romantic-quiz" id="romantic-quiz" aria-labelledby="quiz-title" hidden>
+        <h2 id="quiz-title">لعبة من القلب ❤️</h2>
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <textarea class="quiz-response" id="quiz-response" rows="4" aria-label="اكتبي إجابتك" placeholder="اكتبي اللي في قلبك هنا... 💞"></textarea>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        <button class="surprise-button quiz-next" id="quiz-next" type="button" disabled>السؤال اللي بعده ✨</button>
+      </section>
+      <section class="quiz-complete" id="quiz-complete" hidden>
+        <h2>رسالتك وصلت قلبي يا نسرين 💞</h2>
+        <p>كل سنة وإنتِ أحلى حاجة في حياتي، ولسه أحلى حكاياتنا جاية.</p>
+        <div class="quiz-answer-summary" id="quiz-answer-summary"></div>
+        <button class="surprise-button" id="open-tree" type="button">يلا نزيّن الشجرة سوا 🎄</button>
+      </section>
+    </section>
+
+    <section class="gift" id="gift">
+      <button class="back-button" id="back-home" type="button">↩ الرجوع للذكريات</button>
+      <h1 class="gift-title">شجرة ذكرياتنا 🎄</h1>
+      <p class="surprise-instructions">يلا نزيّن يا قلبي، عقبال ما نزيّنها في بيتنا سوا يا روحي ❤️ اختاري زينة واضغطي المكان اللي تحبي تعلقيها فيه 🎄</p>
+      <div class="decoration-tools">
+        <p class="decoration-prompt">اختاري زينتك المفضلة:</p>
+        <div class="decoration-palette" id="decoration-palette" aria-label="اختيار زينة للشجرة">
+          <button class="decoration-option" type="button" data-decoration="🎅" aria-label="بابا نويل" aria-pressed="false">🎅</button>
+          <button class="decoration-option" type="button" data-decoration="🔔" aria-label="جرس" aria-pressed="false">🔔</button>
+          <button class="decoration-option extra-decoration-option" type="button" data-decoration="🔴" aria-label="كرة حمراء" aria-pressed="false">🔴</button>
+          <button class="decoration-option extra-decoration-option" type="button" data-decoration="⭐" aria-label="نجمة" aria-pressed="false">⭐</button>
+          <button class="decoration-option extra-decoration-option" type="button" data-decoration="🍭" aria-label="عكازة حلوى" aria-pressed="false">🍭</button>
+          <button class="decoration-option extra-decoration-option" type="button" data-decoration="🎀" aria-label="فيونكة" aria-pressed="false">🎀</button>
+          <button class="decoration-option extra-decoration-option" type="button" data-decoration="🎁" aria-label="هدية" aria-pressed="false">🎁</button>
+        </div>
+        <div class="photo-picker" id="photo-picker" aria-label="اختيار صورة للتعليق"></div>
+        <button class="clear-decorations" id="clear-decorations" type="button" disabled>امسحي الزينة وابدئي من جديد</button>
+        <p class="decoration-status" id="decoration-status" aria-live="polite">اختاري زينة وبعدين اضغطي على الشجرة.</p>
+      </div>
+
+      <div class="tree-stage">
+        <div class="tree">
+          <div class="tree-rotor" id="tree-rotor">
+            <div class="tree-reference-artwork" aria-hidden="true">
+              <svg class="stylized-tree-face" viewBox="0 0 620 720" role="img" aria-label="شجرة كريسماس ثلاثية الأبعاد">
+                <defs>
+                  <linearGradient id="giftTreeGreen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2d8e67"/>
+                    <stop offset=".48" stop-color="#166547"/>
+                    <stop offset="1" stop-color="#0a3d2e"/>
+                  </linearGradient>
+                  <linearGradient id="giftTreeGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffeaa0"/>
+                    <stop offset=".45" stop-color="#dfb34e"/>
+                    <stop offset="1" stop-color="#8d671f"/>
+                  </linearGradient>
+                  <filter id="treeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <g filter="url(#treeGlow)">
+                  <path d="M310 34 l17 34 38 5-28 27 7 38-34-18-34 18 7-38-28-27 38-5z" fill="url(#giftTreeGold)" stroke="#fff4ad" stroke-width="3"/>
+                </g>
+                <g fill="url(#giftTreeGreen)" stroke="#5aa17d" stroke-width="2">
+                  <path d="M310 94 L228 235 L392 235 Z"/>
+                  <path d="M310 164 L190 330 L430 330 Z"/>
+                  <path d="M310 240 L148 418 L472 418 Z"/>
+                  <path d="M310 325 L108 515 L512 515 Z"/>
+                  <path d="M310 408 L92 590 L528 590 Z"/>
+                </g>
+                <g fill="#76b794" opacity=".42">
+                  <path d="M310 94 L310 235 L228 235 Z"/>
+                  <path d="M310 164 L310 330 L190 330 Z"/>
+                  <path d="M310 240 L310 418 L148 418 Z"/>
+                  <path d="M310 325 L310 515 L108 515 Z"/>
+                  <path d="M310 408 L310 590 L92 590 Z"/>
+                </g>
+                <path d="M194 234 Q310 286 426 234" fill="none" stroke="#f4cf70" stroke-width="7" stroke-dasharray="8 14" filter="url(#treeGlow)"/>
+                <path d="M164 326 Q310 398 456 326" fill="none" stroke="#f4cf70" stroke-width="7" stroke-dasharray="8 14" filter="url(#treeGlow)"/>
+                <path d="M128 420 Q310 510 492 420" fill="none" stroke="#f4cf70" stroke-width="7" stroke-dasharray="8 14" filter="url(#treeGlow)"/>
+                <path d="M106 520 Q310 604 514 520" fill="none" stroke="#f4cf70" stroke-width="7" stroke-dasharray="8 14" filter="url(#treeGlow)"/>
+                <g filter="url(#treeGlow)">
+                  <circle cx="222" cx="222" cy="210" r="7" fill="#ffd86b"/><circle cx="398" cy="220" r="7" fill="#ff6f86"/>
+                  <circle cx="174" cy="322" r="7" fill="#61e0bd"/><circle cx="310" cy="292" r="7" fill="#ffd86b"/>
+                  <circle cx="448" cy="326" r="7" fill="#ff6f86"/><circle cx="144" cy="422" r="7" fill="#ffd86b"/>
+                  <circle cx="310" cy="390" r="7" fill="#61e0bd"/><circle cx="476" cy="420" r="7" fill="#ff6f86"/>
+                  <circle cx="124" cy="510" r="7" fill="#61e0bd"/><circle cx="254" cy="490" r="7" fill="#ffd86b"/>
+                  <circle cx="368" cy="505" r="7" fill="#ff6f86"/><circle cx="502" cy="516" r="7" fill="#61e0bd"/>
+                </g>
+                <rect x="278" y="590" width="64" height="64" rx="5" fill="#6c3e27"/>
+                <g>
+                  <rect x="150" y="610" width="118" height="70" rx="8" fill="#9f2f3f"/>
+                  <rect x="198" y="610" width="22" height="70" fill="#f7e0a0"/>
+                  <rect x="352" y="610" width="118" height="70" rx="8" fill="#d7a94f"/>
+                  <rect x="400" y="610" width="22" height="70" fill="#fff1b8"/>
+                  <rect x="250" y="630" width="120" height="78" rx="8" fill="#b33a49"/>
+                  <rect x="300" y="630" width="22" height="78" fill="#f6d98a"/>
+                </g>
+              </svg>
+              <svg class="stylized-tree-face stylized-tree-back" viewBox="0 0 620 720" aria-hidden="true">
+                <use href="#giftTreeGreen"/>
+              </svg>
+            </div>
+            <div class="tree-photos" id="tree-photos"></div>
+            <div class="tree-photos tree-photos-back" id="tree-photos-back" aria-hidden="true"></div>
+            <div class="tree-lights" id="tree-lights"></div>
+            <div class="tree-lights tree-lights-back" id="tree-lights-back" aria-hidden="true"></div>
+            <div class="tree-decorations" id="tree-decorations" aria-hidden="true"></div>
+            <div class="tree-decorations tree-decorations-back" id="tree-decorations-back" aria-hidden="true"></div>
+            <div class="gift-tree-string-lights hidden-lights" id="gift-tree-string-lights" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ending">عقبال ما نزيّن شجرتنا في بيتنا سوا يا روحي ❤️</p>
+      <button class="love-message-button" id="open-love-message" type="button" hidden aria-label="افتحي رسالة قلبي">
+        <span class="love-envelope-label">افتحي الرسالة 💌</span>
+      </button>
+    </section>
+  </main>
+  <div class="love-message-modal" id="love-message-modal" role="dialog" aria-modal="true" aria-labelledby="love-message-title" hidden>
+    <article class="love-message-card">
+      <button class="love-message-close" id="close-love-message" type="button" aria-label="إغلاق الرسالة">×</button>
+      <h2 id="love-message-title">إلى حبيبتي نسرين ❤️</h2>
+      <p>
+بنختم السنة سوا، والسنة دي كان لينا فيها ذكريات كتير حلوة، وكل ذكرى معاكي غالية على قلبي. نفسي نبدأ سنة جديدة وإحنا جنب بعض، ونفضل نكتب حكايات أحلى وأحلى ❤️
+<br><br>
+آسف لو زعلتك في يوم، وشكرًا لوجودك في حياتي. إنتي سندي، وشكرًا لكل يوم كنتي معايا وبتسهّلي عليا الأيام.
+<br><br>
+إنتي أحلى حاجة في الدنيا كلها. بحب ضحكتك وهزارك وقلشاتك اللي بيخلّوا أي وقت معاكي أحلى، وحتى رخامتك واستفزازك على قلبي زي العسل 😂❤️
+<br><br>
+ربنا يخليكي ليا يا عمري، ويارب العمر كله سوا والسنين كلها مع بعض، وعقبال ما نحتفل في بيتنا بقى ونزيّن شجرتنا سوا 🎄🏡
+<br><br>
+بحبككككككك مووووووووت يا كتكوتي 😍
+<br><br>
+بحبك يا أحلى حاجة في حياتي 🥹♥️♥️
+      </p>
+      <p class="love-ending">بحبك</p>
+    </article>
+  </div>
+
+  <script>
+    const MEMORIES = [
+      {
+        id: "november-start",
+        photo: "november-start.jpeg",
+        photoAlt: "صورتنا في ذكرى 4 نوفمبر 2024",
+        photoSize: "large",
+        date: "2026-11-04",
+        year: 2026,
+        month: 11,
+        title: "4 نوفمبر: عيد الحب وأول سطر في حكايتنا ❤️",
+        text: "اليوم اللي حكايتنا بدأت فيه… ومن ساعتها وإنتِ أحلى اختيار وأجمل صدفة في حياتي. كل سنة وإحنا سوا، ولسه الحكاية مكملة للأبد يا روحي."
+      },
+      {
+        id: "november-birthday",
+        photo: "november-birthday.jpeg",
+        photoAlt: "صورتنا في عيد ميلادها الـ 21",
+        photoSize: "large",
+        date: "2026-11-15",
+        year: 2026,
+        month: 11,
+        title: "عيد ميلاد أحلى كتكوتة 🎂",
+        text: "يوم 15 نوفمبر عيد ميلادك يا كتكوتي! يوم مميز عشان فيه اتولدت أحلى إنسانة، وأنا كسبت أحلى حد أحتفل بيه كل سنة. يارب العمر كله وإحنا سوا، وعبقال ما نحتفل في بيتنا يا قلبي 😍"
+      },
+      {
+        id: "november-bracelets",
+        photo: "bracelets-memory-2026-12-29.jpeg",
+        date: "2026-11-23",
+        year: 2026,
+        month: 11,
+        title: "حظاظاتنا بأسمائنا… هدية في القلب 💞",
+        text: "يوم 23 نوفمبر لبسنا الحظاظات اللي عليها أسمائنا. أحلى هدية بجد؛ لابسها في إيدي ومخبّيها في قلبي كمان. مبسوط بيها مووووت يا روحي!"
+      },
+      {
+        id: "december-pharmacy",
+        date: "2026-12-13",
+        year: 2026,
+        month: 12,
+        title: "زيارة الصيدلية والبرشامة المجانية 😂",
+        text: "كنت بكلمك وإنتِ في الصيدلية، وفجأة دخلتلك وقلتلك: «طيب عاوزك تهزقيني»… فقُمتي مدّياني برشام ببلاش يا عم 😂 اتبسطت مووووت إننا بقينا قريبين من بعض، واللحظة دي ليها مكانة كبيرة في قلبي."
+      },
+      {
+        id: "december-pen",
+        photo: "december-pen.jpeg",
+        photoAlt: "صورتنا سوا وإحنا بنعمل المشروع",
+        date: "2026-12-23",
+        year: 2026,
+        month: 12,
+        title: "قلم صغير وفرحة كبيرة ✏️",
+        text: "في الكلية قلتلك إني عاوز قلم، رحتي مديهولي، ووقفنا مع بعض شوية. عملتلك المشروع وسلمت عليكي… وأنا من جوايا مبسوط مووووت، من أسعد الأيام اللي فاكرها بجد ❤️"
+      },
+      {
+        id: "december-mom",
+        date: "2026-12-25",
+        year: 2026,
+        month: 12,
+        title: "ماما عرفتك… وأنا طاير من الفرحة 🥹",
+        text: "يوم ما عرفتك على أمي وكلمتيها، وكانت مبسوطة بيكي مووووت. كنت فخور بيكي وبشرف إني أتكلم عنك… إنتِ أحلى حاجة في حياتي، يخليكي ليا يا كتكوتي 😍"
+      },
+      {
+        id: "january-dorm",
+        photoIndex: 1,
+        date: null,
+        year: 2026,
+        month: 1,
+        title: "بداية السنة وسهرات السكن 💻📚",
+        text: "بدأنا السنة وإنتِ في السكن عشان كنتِ واخدة سكن للمذاكرة، وكانت مادة الإلكترونكس. كنت قلقان عليكي قوي، بس مبسوط إنك بتشاركيني كل لحظة. اتبسطت مووووت وإحنا سهرانين سوا؛ اللحظات دي في قلبي بجد ♥️ وفي آخر الشهر بقى التربية العسكرية وأيامها 😂😂"
+      },
+      {
+        id: "january-library",
+        photo: "New folder/WhatsApp Image 2026-12-29 at 9.39.44 PM.jpeg",
+        photoAlt: "ورقة الخمسين جنيه اللي سابتهالي",
+        date: "2025-12-31",
+        year: 2025,
+        month: 12,
+        title: "ختمنا السنة وبدأت ذكرى الـ50 جنيه ❤️",
+        text: "يوم 31 ديسمبر 2025 ختمنا السنة لما جيتي تاخدي الورق من المكتبة. كانت أول مرة نتكلم وش لوش، وأصرّيتي تدفعي، وسيبتيلي 50 جنيه وطلعتي… وعملنا ذكرى حلوة معايا لحد دلوقتي، مبسوط بيها مووووووووت بجد 😍♥️♥️♥️♥️♥️"
+      },
+      {
+        id: "february-surprise",
+        photo: "february-surprise.jpeg",
+        photoAlt: "مفاجأة الموقف ولقاء مرح بعد الكلية",
+        photoSize: "large",
+        date: "2026-02-01",
+        year: 2026,
+        month: 2,
+        title: "مفاجأة الموقف بعد الكلية 🎒",
+        text: "بعد ما سبتك في الكلية وروحتي الموقف وركبتي، ظهرتلك فجأة وركبت معاكي ! خضّيتك وخبطت فيكي بهزار، وقعدنا نضحك وكنا مبسوطين مووووت 🤗❤️"
+      },
+      {
+        id: "march-family",
+        date: "2026-03-08",
+        year: 2026,
+        month: 3,
+        title: "تاني يوم تبع الأسرة… والغيرة شغّالة 😂",
+        text: "يوم 8 مارس، تاني يوم تبع الأسرة وإحنا مع بعض. كنت مبسوط مووووت… كنت غيران واخدة بالك طبعًا 😂 المهم اليوم عدى وإحنا سوا، وده كان أحلى حاجة!"
+      },
+      {
+        id: "april-eid-shopping",
+        photo: "april-eid-shopping.jpeg",
+        photoAlt: "كولاج صور تجهيز لبس العيد ومشاركة الاختيارات",
+        photoSize: "large",
+        date: null,
+        year: 2026,
+        month: 4,
+        title: "اختيارات العيد على ذوقك 👕",
+        text: "أسبوع العيد وإنتِ بتشاركيني وأنا بشتري الهدوم… كنت مبسوط مووووت إنك معايا. مستني اليوم اللي نطلع فيه نشتري سوا، وكل عيد وإحنا أحلى وأحلى، وعبقال ما نحتفل بيه سوا يا روحي ❤️"
+      },
+      {
+        id: "april-bus",
+        photo: "april-bus-2026-04-22.jpeg",
+        photoAlt: "موقف الضحك في طريق العودة من أسيوط",
+        photoSize: "large",
+        date: "2026-04-22",
+        year: 2026,
+        month: 4,
+        title: "خبط رجلك لاول مره 😂",
+        text: "رجعنا من أسيوط سوا، وركبتي الكرسي اللي قدامي وكان جنبك راجل. فضلت أقولك: «اتحركي شوية»، قلتيلي: «أقع يعني؟»… وفي الآخر اتحركتي وسندتي على الشباك، وأنا أغلس عليكي وأخبط في رجلك لأول مرة 😂 فاكر الموقف لحد دلوقتي!  ❤️"
+      },
+      {
+        id: "may-outing",
+        photo: "may-outing-2026-05-05.jpeg",
+        photoAlt: "موقف الفلوس والضحك في الفسحة",
+        photoSize: "large",
+        date: "2026-05-05",
+        year: 2026,
+        month: 5,
+        title: "دفعتلك… وإنتِ عدّيتي وفضحتيني 😂",
+        text: "روحنا سوا دفعتلك، وقلتلك: «اسكتي»… قعدتي تعدّي وحرجتيني 😂 بس كنت مبسوط مووووت وإحنا سوا!"
+      },
+      {
+        id: "may-matching",
+        photo: "New folder/WhatsApp Image 2026-12-29 at 6.43.03 PM.jpeg",
+        photoAlt: "صورتنا بقمصان matching الكحلي",
+        date: "2026-05-07",
+        year: 2026,
+        month: 5,
+        title: "قميص كحلي بنظام التوأم 👕",
+        text: "جبتي نفس لون القميص الكحلي عشان نبقى شبه بعض! الحركة البسيطة دي فرّحتني مووووت… matching من غير تنسيق رسمي، بس بذوقك الحلو 🙂❤️"
+      },
+      {
+        id: "may-childhood",
+        photo: "New folder/WhatsApp Image 2026-12-29 at 10.17.03 PM.jpeg",
+        photoAlt: "صورتك وإنتِ صغيرة",
+        photoSize: "large",
+        date: "2026-05-08",
+        year: 2026,
+        month: 5,
+        title: "صورتك وإنتِ صغيرة: قمر من زمان 😍",
+        text: "ورّتيني صورتك وإنتِ صغيرة… وطلعتي قمر مووووت كالعادي يا عمري! واضح إن الحلاوة دي قديمة ومستمرة لحد دلوقتي 😍❤️"
+      },
+      {
+        id: "may-exams",
+        photo: "may-exams-support.jpeg",
+        photoAlt: "صورة ليكما معًا خلال فترة الامتحانات",
+        photoSize: "large",
+        date: null,
+        year: 2026,
+        month: 4,
+        title: "شهر الامتحانات… وإنتِ سندي 🤍",
+        text: "كان شهر ضغط امتحانات، بس عدى بسلام. شوفت فيكي السند بجد؛ بعد ما كنت واقع، سندتيني ووقفتي جنبي لحد ما الترم عدى. الترم كان صعب، بس وإحنا سوا كل حاجة تهون… يخليكي ليا يا سندي ❤️"
+      },
+      {
+        id: "june-results",
+        photos: [
+          { src: "june-results-celebration.jpeg", alt: "فرحتكما واحتفالكما بالنتيجة" },
+          { src: "june-results-together.jpeg", alt: "صورتكما سوا في احتفال النتيجة" }
+        ],
+        photoSize: "large",
+        date: "2026-06-17",
+        year: 2026,
+        month: 6,
+        title: "النتيجة الحلوة وفخري بيكي 🎓",
+        text: "يوم 17 يونيو ظهرت النتيجة وطلعنا بتقديرات حلوة! كنا مبسوطين أوي، وأنا فخور بيكي مووووت يا عمري… شطورة وبتفرّحي قلبي دايمًا ❤️"
+      },
+      {
+        id: "july-beard",
+        photo: "july-beard-collage.svg",
+        photoAlt: "كولاج لصورك في ذكرى حلاقة الدقن",
+        photoSize: "large",
+        date: "2026-07-11",
+        year: 2026,
+        month: 7,
+        title: "عملية تنظيف الدقن بإشرافك 😂",
+        text: "يوم 11 يوليو خلّتيني أسيب دقني نضفتيني 😂 !"
+      },
+      {
+        id: "july-accounts",
+        photo: "july-accounts-2026-07-26.jpeg",
+        photoAlt: "صورة الإصبعين الكرتونيين مع قلب بينهما",
+        photoSize: "large",
+        date: "2026-07-26",
+        year: 2026,
+        month: 7,
+        title: "كل حساباتك بقت عندي 🔐",
+        text: "يوم 26 يوليو اديتيني حساباتك على فيسبوك وإنستجرام وتيك توك، وثقتك فرّحتني أوي… بشاركك كل تفاصيلي ❤️"
+      },
+      {
+        id: "august-movie",
+        photo: "august-movie-night.jpeg",
+        photoAlt: "سهرتنا سوا في ليلة الفيلم والإندومي",
+        date: "2026-08-16",
+        year: 2026,
+        month: 8,
+        title: "فيلم رومانسي وإندومي وسهرة لازم تتكرر 🍜🎬",
+        text: "سهرنا نسمع فيلم رومانسي وعملنا إندومي سوا… سهرة تحفة بجد! ناقص بس نحدد يوم تاني، عشان السهرة دي لازم تتكرر ❤️"
+      },
+      {
+        id: "september-birthday",
+        photo: "september-birthday-message.jpeg",
+        photoAlt: "رسالة عيد ميلادي اللي بعتيها لي",
+        photoSize: "large",
+        date: "2026-09-07",
+        year: 2026,
+        month: 9,
+        title: "أحلى رسالة عيد ميلاد 🎂💌",
+        text: "يوم 7 سبتمبر وصلتلي أحلى رسالة عيد ميلاد ممكن توصل… فرّحتيني بيها مووووت، ولسه في قلبي وفاكِرها لحد دلوقتي. هديتك كانت كلامك، ودي دخلت القلب على طول ❤️"
+      },
+      {
+        id: "october-pharmacy",
+        photo: "october-toothbrushes.jpeg",
+        photoAlt: "فرشتا الأسنان اللي شاركتيني بيها",
+        photoSize: "full",
+        date: "2026-10-06",
+        year: 2026,
+        month: 10,
+        title: "أول زيارة للصيدلية ومعجون الأسنان 🪥",
+        text: "أول يوم أجيلك فيه الصيدلية، اشتريت معجون أسنان… وإنتِ جبتي زيه! حتى المعجون عملنا فيه matching 😂 اتبسطت مووووت بجد 🥰❤️ بشاركك كل تفاصيلي ❤️"
+      },
+      {
+        id: "october-matching",
+        photo: "october-matching-2026-10-14.jpeg",
+        photoAlt: "صورة ذكرى يوم 14 أكتوبر",
+        photoSize: "large",
+        date: "2026-10-14",
+        year: 2026,
+        month: 10,
+        title: "الزيتي جمعنا وخبطة الكتف كملت اليوم 😂",
+        text: "نزلنا الكلية بالصدفة لابسين زيتي matching. بعد ما خلصتي دخلتي أسيوط تجيبي حاجات، وأنا رحت المكتبة، واتقابلنا وخبطتيني في كتفي… كنفي وجعني لحد دلوقتي 😂 روحنا سوا وخبطنا في رجل بعض، وبعتيلي «بحبك» وإحنا في العربية. اتبسطت مووووت مووووت ❤️"
+      },
+      {
+        id: "october-handshake",
+        photo: "october-handshake-2026-10-28.jpeg",
+        photoAlt: "صورتكما سوا يوم أول سلام",
+        photoSize: "large",
+        date: "2026-10-28",
+        year: 2026,
+        month: 10,
+        title: "أول سلام بإيدي… واللحظة في قلبي 🤝",
+        text: "مديتلك إيدي وسلمت عليكي وقومتك عشان نمشي ونروح سوا. لحظة محفورة في قلبي بجد… اول سلام بالايد له ذكرى خاصة عندي ❤️"
+      }
+    ];
+
+    const MEMORY_ART_PALETTES = {
+      rose: ["#b94965", "#6e315f"],
+      berry: ["#943a58", "#412950"],
+      gold: ["#c18a38", "#72472f"],
+      mint: ["#35977f", "#20534d"],
+      sky: ["#528cba", "#344a7f"],
+      teal: ["#238c91", "#274b70"],
+      plum: ["#8654a3", "#44366f"],
+      green: ["#58874b", "#244f43"],
+      coral: ["#d67558", "#8f3f48"],
+      blue: ["#4d7eaa", "#344268"]
+    };
+
+    const MEMORY_ART_SCENES = {
+      "november-start": { icons: ["💌", "🫶"], badge: "بداية حكايتنا", palette: "rose" },
+      "november-birthday": { icons: ["🎂", "🎈"], badge: "عيد ميلادك", palette: "berry" },
+      "november-bracelets": { icons: ["📿", "💞"], badge: "حظاظاتنا بأسمائنا", palette: "gold" },
+      "december-pharmacy": { icons: ["💊", "🩹"], badge: "مغامرة الصيدلية", palette: "mint" },
+      "december-pen": { icons: ["✏️", "📚"], badge: "مشروع وقلم", palette: "sky" },
+      "december-mom": { icons: ["🏠", "💐"], badge: "ماما عرفتك", palette: "rose" },
+      "january-dorm": { icons: ["📚", "💻"], badge: "سهرات الإلكترونكس", palette: "blue" },
+      "january-library": { icons: ["📄", "🪙"], badge: "ورقة المكتبة", palette: "gold" },
+      "february-surprise": { icons: ["🚌", "💨"], badge: "مفاجأة الموقف", palette: "teal" },
+      "march-family": { icons: ["👨‍👩‍👧", "😄"], badge: "يوم الأسرة والغيرة", palette: "berry" },
+      "april-eid-shopping": { icons: ["🛍️", "👕"], badge: "تجهيزات العيد", palette: "gold" },
+      "april-bus": { icons: ["🚌", "🪟"], badge: "مشوار أسيوط", palette: "sky" },
+      "may-outing": { icons: ["💵", "😂"], badge: "فسحة وحساب", palette: "coral" },
+      "may-matching": { icons: ["👕", "👕"], badge: "matching كحلي", palette: "blue" },
+      "may-childhood": { icons: ["🧸", "💖"], badge: "صورتك وإنتِ صغيرة", palette: "plum" },
+      "may-exams": { icons: ["📚", "💪"], badge: "سندي وقت الامتحانات", palette: "green" },
+      "june-results": { icons: ["🎓", "🏅"], badge: "النتيجة الحلوة", palette: "green" },
+      "july-beard": { icons: ["🪒", "🪞"], badge: "تجديد اللوك", palette: "coral" },
+      "july-accounts": { icons: ["📱", "🔐"], badge: "حساباتنا وسرّنا", palette: "plum" },
+      "august-movie": { icons: ["🎬", "🍜"], badge: "سهرة الفيلم والإندومي", palette: "berry" },
+      "september-birthday": { icons: ["💌", "🎂"], badge: "رسالة عيد الميلاد", palette: "rose" },
+      "october-pharmacy": { icons: ["🪥", "🦷"], badge: "معجون matching", palette: "mint" },
+      "october-matching": { icons: ["🫒", "📚"], badge: "الزيتي ومشوار الكلية", palette: "green" },
+      "october-handshake": { icons: ["🤝", "❤️"], badge: "أول سلام", palette: "coral" }
+    };
+
+    const MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    const MONTH_ICONS = ["❄️", "💌", "🌷", "🌸", "🌼", "☀️", "🌊", "🌻", "🍁", "🎃", "🍂", "🎄"];
+    const NUMBER_LOCALE = "ar-EG-u-nu-latn";
+    const ROMANTIC_QUESTIONS = [
+      {
+        question: "إيه أكتر ذكرى فاكرها ومحفورة في قلبك ونفسك تتكرر تاني؟",
+        label: "اكتبي أكتر ذكرى فاكرها ومحفورة في قلبك ونفسك تتكرر تاني",
+        placeholder: "احكيلي عن ذكرى مخليها دايمًا في قلبك... 🥹"
+      },
+      {
+        question: "اوصفِي حكايتنا في جملة واحدة ❤️",
+        label: "اكتبي وصف حكايتنا في جملة واحدة",
+        placeholder: "اكتبي حكايتنا في جملة واحدة بس... ✨"
+      },
+      {
+        question: "نفسك في إيه في السنة الجديدة؟",
+        label: "اكتبي أمنيتك للسنة الجديدة",
+        placeholder: "احكيلي عن حاجة نفسك نعيشها سوا السنة الجديدة... ✨"
+      },
+      {
+        question: "اختمي السنة برسالة ليّا 💌",
+        label: "اكتبي رسالة ليّا تختمي بيها السنة",
+        placeholder: "اكتبيلي رسالة حلوة تختمي بيها السنة... 💞"
+      }
+    ];
+    const TREE_PHOTOS = [
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (6).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (5).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (4).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (7).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (8).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (9).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM.jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.08 PM.jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (1).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (2).jpeg",
+      "WhatsApp Image 2026-12-26 at 9.11.09 PM (3).jpeg"
+    ];
+    const MEMORY_TREE_PHOTOS = [...new Set([
+      ...TREE_PHOTOS,
+      ...MEMORIES.flatMap((memory) => [
+        ...(memory.photo ? [memory.photo] : []),
+        ...(memory.photos || []).map((photo) => photo.src)
+      ])
+    ])];
+    const RELATIONSHIP_START = new Date(2024, 10, 4).getTime();
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let fireworksRunning = false;
+    let selectedDecoration = null;
+    let surpriseRendered = false;
+    let welcomeTreeRendered = false;
+    let currentQuestionIndex = 0;
+    const romanticAnswers = [];
+
+    function resizeFireworks() {
+      canvas.width = innerWidth * devicePixelRatio;
+      canvas.height = innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    addEventListener("resize", resizeFireworks);
+    resizeFireworks();
+
+    function burst() {
+      const x = Math.random() * innerWidth;
+      const y = innerHeight * (.18 + Math.random() * .42);
+      const colors = ["#ffdf87", "#ff6685", "#9cf5ca", "#ffffff"];
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.PI * 2 * i / 65;
+        const speed = 1.5 + Math.random() * 4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 55 + Math.random() * 30,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+      if (!fireworksRunning) return;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter((particle) => particle.life > 0);
+      for (const particle of particles) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += .035;
+        particle.vx *= .99;
+        particle.life--;
+        ctx.globalAlpha = Math.min(1, particle.life / 25);
+        ctx.fillStyle = particle.color;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (Math.random() < .08) burst();
+      if (particles.length || fireworksRunning) requestAnimationFrame(animateFireworks);
+    }
+
+    function renderTree(photosContainerId = "tree-photos", lightsContainerId = "tree-lights") {
+      const tree = document.getElementById(photosContainerId);
+      const lights = document.getElementById(lightsContainerId);
+      if (!tree || !lights) return;
+      tree.replaceChildren();
+      lights.replaceChildren();
+
+      const decoratingTree = photosContainerId === "tree-photos";
+      const photoSources = decoratingTree ? MEMORY_TREE_PHOTOS : TREE_PHOTOS;
+      const rowCounts = decoratingTree ? [] : [1, 2, 3, 3, 2];
+      if (decoratingTree) {
+        let remaining = photoSources.length;
+        let rowSize = 1;
+        while (remaining > 0) {
+          const count = Math.min(rowSize, 6, remaining);
+          rowCounts.push(count);
+          remaining -= count;
+          rowSize++;
+        }
+      }
+
+      let photoIndex = 0;
+      if (decoratingTree) {
+        const rowLayout = [1, 2, 3, 4, 4, 4, 4, 5, 5];
+        const rowTops = [12, 21, 31, 40, 49, 58, 67, 77, 87];
+        const rowSpans = [50, 110, 165, 220, 220, 220, 220, 260, 260];
+        const addMemoryPhoto = (source, index, container) => {
+          const frame = document.createElement("div");
+          frame.className = "tree-photo";
+          let rowIndex = 0;
+          let slotIndex = index;
+          for (let row = 0; row < rowLayout.length; row++) {
+            if (slotIndex < rowLayout[row]) {
+              rowIndex = row;
+              break;
+            }
+            slotIndex -= rowLayout[row];
+          }
+          const rowCount = rowLayout[rowIndex];
+          const slot = rowCount === 1 ? 0.5 : slotIndex / (rowCount - 1);
+          const span = rowSpans[rowIndex];
+          const lateral = (slot - 0.5) * span;
+          const top = rowTops[rowIndex];
+          frame.style.setProperty("--photo-top", `${top}%`);
+          frame.style.setProperty("--photo-lateral", `${lateral.toFixed(1)}px`);
+          frame.style.setProperty("--photo-tilt", `${-4 + slotIndex * 2}deg`);
+          const image = document.createElement("img");
+          image.src = source;
+          image.alt = `صورة ذكرى رقم ${index + 1}`;
+          image.loading = "eager";
+          image.decoding = "async";
+          image.addEventListener("error", () => {
+            frame.remove();
+          });
+          frame.appendChild(image);
+          container.appendChild(frame);
+        };
+        const backPhotos = document.getElementById("tree-photos-back");
+        backPhotos.replaceChildren();
+        photoSources.forEach((source, index) => addMemoryPhoto(source, index, tree));
+      } else {
+        rowCounts.forEach((count) => {
+          const row = document.createElement("div");
+          row.className = "tree-row";
+          for (let i = 0; i < count; i++) {
+            const frame = document.createElement("div");
+            frame.className = "tree-photo";
+            frame.style.transform = `rotate(${(Math.random() * 8 - 4).toFixed(1)}deg)`;
+            const image = document.createElement("img");
+            image.src = photoSources[photoIndex];
+            image.alt = `صورة ذكرى رقم ${photoIndex + 1}`;
+            image.loading = "lazy";
+            image.decoding = "async";
+            photoIndex++;
+            frame.appendChild(image);
+            row.appendChild(frame);
+          }
+          tree.appendChild(row);
+        });
+      }
+
+      if (decoratingTree) {
+        const garlands = [
+          { top: 22, count: 8, span: 18 },
+          { top: 34, count: 10, span: 30 },
+          { top: 48, count: 12, span: 43 },
+          { top: 62, count: 14, span: 56 },
+          { top: 76, count: 16, span: 68 }
+        ];
+        let bulbIndex = 0;
+        garlands.forEach((garland) => {
+          for (let i = 0; i < garland.count; i++) {
+            const orb = document.createElement("i");
+            orb.className = "glow-orb";
+            const position = garland.count === 1 ? 0.5 : i / (garland.count - 1);
+            const left = 50 + (position - 0.5) * garland.span;
+            const curve = Math.sin(position * Math.PI) * 5;
+            orb.style.left = `${left}%`;
+            orb.style.top = `${garland.top - curve}%`;
+            orb.style.animationDelay = `${-(bulbIndex % 10) * 0.11}s`;
+            orb.style.setProperty("--twinkle-speed", `${0.72 + (bulbIndex % 4) * 0.13}s`);
+            lights.appendChild(orb);
+            bulbIndex++;
+          }
+        });
+        for (let i = 0; i < 24; i++) {
+          const orb = document.createElement("i");
+          orb.className = "glow-orb";
+          const top = 18 + (i * 19) % 58;
+          const width = 12 + top * 0.48;
+          orb.style.left = `${50 + (((i * 37) % 21) - 10) / 10 * width}%`;
+          orb.style.top = `${top}%`;
+          orb.style.animationDelay = `${-(i % 12) * 0.09}s`;
+          orb.style.setProperty("--twinkle-speed", `${0.68 + (i % 5) * 0.12}s`);
+          lights.appendChild(orb);
+        }
+
+        const backLights = document.getElementById("tree-lights-back");
+        backLights.replaceChildren(...[...lights.children].map((orb) => orb.cloneNode(true)));
+      } else {
+        for (let i = 0; i < 44; i++) {
+          const light = document.createElement("i");
+          light.className = "bulb";
+          light.style.left = `${12 + (i * 29) % 78}%`;
+          light.style.top = `${5 + (i * 17) % 88}%`;
+          lights.appendChild(light);
+        }
+
+        for (let i = 0; i < 18; i++) {
+          const ornament = document.createElement("i");
+          ornament.className = "ornament";
+          ornament.style.left = `${18 + (i * 37) % 66}%`;
+          ornament.style.top = `${8 + (i * 23) % 78}%`;
+          lights.appendChild(ornament);
+        }
+      }
+    }
+
+    function renderMemories() {
+      const list = document.getElementById("memories");
+
+      const years = [...new Set(MEMORIES.map((memory) => memory.year))].sort((a, b) => a - b);
+      let photoIndex = 0;
+
+      years.forEach((year) => {
+        const yearMemories = MEMORIES.filter((memory) => memory.year === year);
+        const yearMonthCount = new Set(yearMemories.map((memory) => memory.month)).size;
+        const yearHeading = document.createElement("h3");
+        yearHeading.className = "memory-year";
+        yearHeading.dataset.year = String(year);
+        yearHeading.textContent = new Intl.NumberFormat(NUMBER_LOCALE, { useGrouping: false }).format(year);
+        list.appendChild(yearHeading);
+
+        MONTH_NAMES.forEach((monthName, index) => {
+          const monthNumber = index + 1;
+          const monthMemories = yearMemories.filter((memory) => memory.month === monthNumber);
+          if (monthMemories.length === 0) return;
+
+          const details = document.createElement("details");
+          details.className = "memory-month";
+          if (yearMonthCount === 1) details.classList.add("single-month-year");
+          details.dataset.year = String(year);
+
+          const summary = document.createElement("summary");
+          const badge = document.createElement("span");
+          badge.className = "month-badge";
+          badge.textContent = MONTH_ICONS[index];
+          const name = document.createElement("span");
+          name.className = "month-name";
+          name.textContent = monthName;
+          const monthInfo = document.createElement("span");
+          monthInfo.className = "month-info";
+          monthInfo.append(name);
+          summary.append(badge, monthInfo);
+          details.appendChild(summary);
+
+          const content = document.createElement("div");
+          content.className = "month-entry-list";
+
+          monthMemories.forEach((memory) => {
+            const card = document.createElement("article");
+            card.className = "memory-card memory-story";
+
+            if (memory.title) {
+              const title = document.createElement("h3");
+              title.textContent = memory.title;
+              card.appendChild(title);
+            }
+
+            const date = document.createElement("time");
+            date.textContent = memory.date
+              ? new Intl.DateTimeFormat(NUMBER_LOCALE, { day: "numeric", month: "long", year: "numeric" })
+                .format(new Date(`${memory.date}T12:00:00`))
+              : `${monthName} ${new Intl.NumberFormat(NUMBER_LOCALE, { useGrouping: false }).format(year)}`;
+            if (memory.date) date.dateTime = memory.date;
+            card.appendChild(date);
+
+            let art;
+            if (!memory.video) {
+              const scene = MEMORY_ART_SCENES[memory.id];
+              art = document.createElement("figure");
+              art.className = "memory-art";
+              const photos = memory.photos || (memory.photo
+                ? [{ src: memory.photo, alt: memory.photoAlt || `صورة مرفقة لذكرى ${memory.title}` }]
+                : []);
+              if (photos.length > 0) {
+                art.classList.add("memory-art-photo");
+                if (memory.photos) art.classList.add("memory-art-photo-gallery");
+                if (memory.photoSize === "large") {
+                  art.classList.add("memory-art-large-photo");
+                }
+                art.setAttribute("role", "img");
+                art.setAttribute("aria-label", `الصورة المرفقة لذكرى ${memory.title}`);
+                photos.forEach((photo) => {
+                  const image = document.createElement("img");
+                  image.loading = "lazy";
+                  image.decoding = "async";
+                  image.classList.add("memory-art-real-photo");
+                  if (memory.photoSize === "large") {
+                    image.classList.add("memory-art-real-photo-large");
+                  } else if (memory.photoSize === "full") {
+                    image.classList.add("memory-art-real-photo-full");
+                  }
+                  image.src = photo.src;
+                  image.alt = photo.alt;
+                  art.appendChild(image);
+                });
+              } else {
+                const image = document.createElement("img");
+                image.loading = "lazy";
+                image.decoding = "async";
+                art.setAttribute("role", "img");
+                art.setAttribute("aria-label", `صورة تركيبية لذكرى ${memory.title}`);
+                const palette = MEMORY_ART_PALETTES[scene.palette];
+                art.style.setProperty("--art-start", palette[0]);
+                art.style.setProperty("--art-end", palette[1]);
+
+                const leftIcon = document.createElement("span");
+                leftIcon.className = "memory-art-icon";
+                leftIcon.setAttribute("aria-hidden", "true");
+                leftIcon.textContent = scene.icons[0];
+                art.appendChild(leftIcon);
+
+                const centerEmoji = document.createElement("span");
+                centerEmoji.className = "memory-art-center-emoji";
+                centerEmoji.setAttribute("aria-hidden", "true");
+                centerEmoji.textContent = "💞";
+                art.appendChild(centerEmoji);
+
+                const rightIcon = document.createElement("span");
+                rightIcon.className = "memory-art-icon";
+                rightIcon.setAttribute("aria-hidden", "true");
+                rightIcon.textContent = scene.icons[1];
+                art.appendChild(rightIcon);
+
+                const badge = document.createElement("figcaption");
+                badge.className = "memory-art-badge";
+                badge.textContent = scene.badge;
+                art.appendChild(badge);
+              }
+            }
+            const text = document.createElement("p");
+            text.textContent = memory.text;
+            if (memory.photo || memory.photos) {
+              card.append(text, art);
+            } else if (art) {
+              card.append(art, text);
+            } else {
+              card.appendChild(text);
+            }
+            if (memory.video) {
+              const video = document.createElement("video");
+              video.className = "memory-video";
+              video.controls = true;
+              video.preload = "metadata";
+              video.playsInline = true;
+              video.src = memory.video;
+              video.setAttribute("aria-label", `فيديو ذكرى ${memory.title}`);
+              card.appendChild(video);
+            }
+
+            content.appendChild(card);
+          });
+
+          details.appendChild(content);
+          details.addEventListener("toggle", () => {
+            const openMonths = [...list.querySelectorAll(".memory-month[open]")];
+            if (details.open) {
+              openMonths.forEach((month) => {
+                if (month !== details) month.open = false;
+              });
+            }
+
+            const activeMonth = list.querySelector(".memory-month[open]");
+            list.classList.toggle("has-open-month", Boolean(activeMonth));
+            list.querySelectorAll(".memory-year").forEach((heading) => {
+              heading.classList.toggle("active-year", Boolean(activeMonth) && heading.dataset.year === activeMonth.dataset.year);
+            });
+          });
+          list.appendChild(details);
+        });
+      });
+    }
+
+    function updateTogetherCounter() {
+      let secondsTogether = Math.max(0, Math.floor((Date.now() - RELATIONSHIP_START) / 1000));
+      const days = Math.floor(secondsTogether / 86400);
+      secondsTogether %= 86400;
+      const hours = Math.floor(secondsTogether / 3600);
+      secondsTogether %= 3600;
+      const minutes = Math.floor(secondsTogether / 60);
+      const seconds = secondsTogether % 60;
+      const formatter = new Intl.NumberFormat(NUMBER_LOCALE, { minimumIntegerDigits: 2 });
+
+      document.getElementById("counter-days").textContent = new Intl.NumberFormat(NUMBER_LOCALE).format(days);
+      document.getElementById("counter-hours").textContent = formatter.format(hours);
+      document.getElementById("counter-minutes").textContent = formatter.format(minutes);
+      document.getElementById("counter-seconds").textContent = formatter.format(seconds);
+    }
+
+    function renderRomanticQuestion() {
+      const question = ROMANTIC_QUESTIONS[currentQuestionIndex];
+      const number = new Intl.NumberFormat(NUMBER_LOCALE);
+      const response = document.getElementById("quiz-response");
+      const feedback = document.getElementById("quiz-feedback");
+      const next = document.getElementById("quiz-next");
+
+      document.getElementById("quiz-progress").textContent =
+        `السؤال ${number.format(currentQuestionIndex + 1)} من ${number.format(ROMANTIC_QUESTIONS.length)}`;
+      document.getElementById("quiz-question").textContent = question.question;
+      response.setAttribute("aria-label", question.label);
+      response.value = romanticAnswers[currentQuestionIndex] || "";
+      response.placeholder = question.placeholder;
+      feedback.textContent = "";
+      next.disabled = response.value.trim().length === 0;
+      next.textContent = currentQuestionIndex === ROMANTIC_QUESTIONS.length - 1
+        ? "ابعتي رسالتك ليّا 💞"
+        : "السؤال اللي بعده ✨";
+    }
+
+    function renderRomanticAnswers() {
+      const summary = document.getElementById("quiz-answer-summary");
+      summary.replaceChildren();
+
+      ROMANTIC_QUESTIONS.forEach((question, index) => {
+        const answerCard = document.createElement("article");
+        const heading = document.createElement("h3");
+        heading.textContent = question.question;
+        const answer = document.createElement("p");
+        answer.textContent = romanticAnswers[index];
+        answerCard.append(heading, answer);
+        summary.appendChild(answerCard);
+      });
+    }
+
+    updateTogetherCounter();
+    setInterval(updateTogetherCounter, 1000);
+    renderMemories();
+    const giftStringLights = document.getElementById("gift-tree-string-lights");
+    for (let row = 0; row < 3; row++) {
+      for (let i = 0; i < 12; i++) {
+        const light = document.createElement("i");
+        const spread = 20 + row * 12;
+        light.style.left = `${50 - spread + (i * (spread * 2) / 11)}%`;
+        light.style.top = `${31 + row * 18 + Math.sin(i * 1.1) * 4}%`;
+        giftStringLights.appendChild(light);
+      }
+    }
+    document.getElementById("tree-photos").replaceChildren();
+    document.getElementById("tree-photos-back").replaceChildren();
+    document.getElementById("tree-lights").replaceChildren();
+    document.getElementById("tree-lights-back").replaceChildren();
+    document.getElementById("tree-decorations").replaceChildren();
+    document.getElementById("tree-decorations-back").replaceChildren();
+
+    const welcome = document.getElementById("welcome");
+    const welcomeSong = document.getElementById("welcome-song");
+    const treeSong = document.getElementById("tree-song");
+
+    function showWelcome() {
+      window.scrollTo(0, 0);
+      if (!welcomeTreeRendered) {
+        renderTree("welcome-tree-photos", "welcome-tree-lights");
+        welcomeTreeRendered = true;
+      }
+      fireworksRunning = true;
+      for (let i = 0; i < 7; i++) setTimeout(burst, i * 220);
+      animateFireworks();
+      setTimeout(() => {
+        fireworksRunning = false;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+      }, 8500);
+      welcomeSong.play().catch(() => {
+        welcome.setAttribute("data-song-pending", "true");
+      });
+    }
+
+    showWelcome();
+
+    document.addEventListener("pointerdown", () => {
+      const welcome = document.getElementById("welcome");
+      if (welcome.getAttribute("data-song-pending") === "true") {
+        welcome.removeAttribute("data-song-pending");
+        welcomeSong.play().catch(() => {});
+      }
+
+      const gift = document.getElementById("gift");
+      if (gift.getAttribute("data-tree-song-pending") === "true") {
+        gift.removeAttribute("data-tree-song-pending");
+        treeSong.play().catch(() => {});
+      }
+    }, { once: true });
+
+    const tree = document.querySelector("#gift .tree");
+    const decorations = document.getElementById("tree-decorations");
+    const decorationStatus = document.getElementById("decoration-status");
+    const decorationButtons = [...document.querySelectorAll(".decoration-option")];
+    const clearDecorationsButton = document.getElementById("clear-decorations");
+    let photoDecorationIndex = 0;
+    let selectedPhotoSrc = null;
+    let draggingDecoration = null;
+    let pointerGhost = null;
+    const photoPicker = document.getElementById("photo-picker");
+
+    MEMORY_TREE_PHOTOS.forEach((photoSrc, index) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "photo-picker-option";
+      option.draggable = true;
+      option.setAttribute("aria-pressed", "false");
+      const image = document.createElement("img");
+      image.src = photoSrc;
+      image.alt = `صورة ذكرى ${index + 1}`;
+      option.appendChild(image);
+
+      option.addEventListener("click", () => {
+        selectedPhotoSrc = photoSrc;
+        selectedDecoration = "📷";
+        photoPicker.querySelectorAll(".photo-picker-option").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === option));
+        });
+        decorationButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item.dataset.decoration === "📷"));
+        });
+        tree.classList.add("is-decorating");
+        decorationStatus.textContent = "اختاري مكان الصورة في الشجرة واسحبيها أو اضغطي الفرع.";
+      });
+
+      option.addEventListener("dragstart", (event) => {
+        selectedPhotoSrc = photoSrc;
+        draggingDecoration = "📷";
+        selectedDecoration = "📷";
+        tree.classList.add("is-decorating");
+        event.dataTransfer.effectAllowed = "copy";
+        event.dataTransfer.setData("text/plain", "📷");
+      });
+
+      photoPicker.appendChild(option);
+    });
+
+    function placeDecorationOnTree(clientX, clientY, decorationType) {
+      if (decorations.childElementCount >= 30) {
+        decorationStatus.textContent = "الشجرة اتزّينت حلو! امسحي الزينة لو حابة تبدئي من جديد.";
+        return;
+      }
+
+      const bounds = decorations.getBoundingClientRect();
+      const decoration = document.createElement("span");
+      decoration.className = "placed-decoration";
+      if (decorationType === "📷") {
+        decoration.classList.add("photo-decoration");
+        const image = document.createElement("img");
+        image.src = selectedPhotoSrc || MEMORY_TREE_PHOTOS[photoDecorationIndex % MEMORY_TREE_PHOTOS.length];
+        image.alt = "صورة ذكرى للتعليق على الشجرة";
+        image.loading = "lazy";
+        photoDecorationIndex++;
+        decoration.appendChild(image);
+      } else if (decorationType === "🎅") {
+        decoration.classList.add("santa-decoration");
+        decoration.textContent = "🎅";
+      } else if (decorationType === "🔔") {
+        decoration.classList.add("bell-decoration");
+        decoration.textContent = "🔔";
+      } else {
+        decoration.classList.add("extra-decoration");
+        decoration.textContent = decorationType;
+      }
+      decoration.style.left = `${Math.max(12, Math.min(bounds.width - 12, clientX - bounds.left))}px`;
+      decoration.style.top = `${Math.max(12, Math.min(bounds.height - 12, clientY - bounds.top))}px`;
+      decorations.appendChild(decoration);
+      document.getElementById("tree-decorations-back").appendChild(decoration.cloneNode(true));
+      clearDecorationsButton.disabled = false;
+      document.getElementById("open-love-message").hidden = false;
+      selectedDecoration = null;
+      draggingDecoration = null;
+      if (decorationType === "📷") {
+        selectedPhotoSrc = null;
+        photoPicker.classList.remove("active");
+        photoPicker.querySelectorAll(".photo-picker-option").forEach((item) => {
+          item.setAttribute("aria-pressed", "false");
+        });
+      }
+      decorationButtons.forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+      tree.classList.remove("is-decorating");
+      decorationStatus.textContent = "اتعلقت مرة واحدة ✅ اختاري الزينة تاني لو حابة تعلقيها تاني.";
+    }
+
+    decorationButtons.forEach((button) => {
+      button.draggable = true;
+      button.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        draggingDecoration = button.dataset.decoration;
+        selectedDecoration = draggingDecoration;
+        tree.classList.add("is-decorating");
+        pointerGhost = document.createElement("span");
+        pointerGhost.textContent = draggingDecoration;
+        pointerGhost.style.position = "fixed";
+        pointerGhost.style.zIndex = "100";
+        pointerGhost.style.fontSize = draggingDecoration === "📷" ? "34px" : "44px";
+        pointerGhost.style.pointerEvents = "none";
+        pointerGhost.style.filter = "drop-shadow(0 5px 8px rgba(0,0,0,.55))";
+        pointerGhost.style.transform = "translate(-50%, -50%)";
+        pointerGhost.style.left = `${event.clientX}px`;
+        pointerGhost.style.top = `${event.clientY}px`;
+        document.body.appendChild(pointerGhost);
+      });
+      button.addEventListener("dragstart", (event) => {
+        event.dataTransfer.effectAllowed = "copy";
+        event.dataTransfer.setData("text/plain", button.dataset.decoration);
+        draggingDecoration = button.dataset.decoration;
+        selectedDecoration = button.dataset.decoration;
+        decorationButtons.forEach((option) => {
+          option.setAttribute("aria-pressed", String(option === button));
+        });
+        tree.classList.add("is-decorating");
+      });
+      button.addEventListener("click", () => {
+        selectedDecoration = button.dataset.decoration;
+        photoPicker.classList.toggle("active", selectedDecoration === "📷");
+        decorationButtons.forEach((option) => {
+          option.setAttribute("aria-pressed", String(option.dataset.decoration === selectedDecoration));
+        });
+        tree.classList.toggle("is-decorating", selectedDecoration !== null);
+        decorationStatus.textContent = selectedDecoration
+          ? "حلو! اضغطي على فرع فاضي علشان تعلقي الزينة."
+          : "اختاري زينة وبعدين اضغطي على الشجرة.";
+      });
+    });
+
+    document.addEventListener("pointermove", (event) => {
+      if (!pointerGhost) return;
+      pointerGhost.style.left = `${event.clientX}px`;
+      pointerGhost.style.top = `${event.clientY}px`;
+    });
+
+    document.addEventListener("pointerup", (event) => {
+      if (!pointerGhost || !draggingDecoration) return;
+      const treeBounds = tree.getBoundingClientRect();
+      const droppedOnTree =
+        event.clientX >= treeBounds.left &&
+        event.clientX <= treeBounds.right &&
+        event.clientY >= treeBounds.top &&
+        event.clientY <= treeBounds.bottom;
+      pointerGhost.remove();
+      pointerGhost = null;
+      const decorationType = draggingDecoration;
+      draggingDecoration = null;
+      if (droppedOnTree) placeDecorationOnTree(event.clientX, event.clientY, decorationType);
+    });
+
+    tree.addEventListener("click", (event) => {
+      if (!selectedDecoration) return;
+      if (decorations.childElementCount >= 30) {
+        decorationStatus.textContent = "الشجرة اتزّينت حلو! امسحي الزينة لو حابة تبدئي من جديد.";
+        return;
+      }
+      placeDecorationOnTree(event.clientX, event.clientY, selectedDecoration);
+    });
+
+    tree.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "copy";
+    });
+
+    tree.addEventListener("drop", (event) => {
+      event.preventDefault();
+      const decorationType = event.dataTransfer.getData("text/plain") || draggingDecoration;
+      draggingDecoration = null;
+      if (!["📷", "🎅", "🔔", "🔴", "⭐", "🍭", "🎀", "🎁"].includes(decorationType)) return;
+      selectedDecoration = decorationType;
+
+      if (decorations.childElementCount >= 30) {
+        decorationStatus.textContent = "الشجرة اتزّينت حلو! امسحي الزينة لو حابة تبدئي من جديد.";
+        return;
+      }
+      placeDecorationOnTree(event.clientX, event.clientY, decorationType);
+    });
+
+    clearDecorationsButton.addEventListener("click", () => {
+      decorations.replaceChildren();
+      document.getElementById("tree-decorations-back").replaceChildren();
+      renderTree("tree-photos", "tree-lights");
+      clearDecorationsButton.disabled = true;
+      document.getElementById("open-love-message").hidden = true;
+      selectedPhotoSrc = null;
+      photoPicker.classList.remove("active");
+      photoPicker.querySelectorAll(".photo-picker-option").forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+      decorationStatus.textContent = "رجعنا الشجرة فاضية... اختاري زينة وابدئي من جديد.";
+    });
+
+    const loveMessageModal = document.getElementById("love-message-modal");
+    const loveMessageText = loveMessageModal.querySelector(".love-message-card > p:not(.love-ending)");
+    loveMessageText.innerHTML = `
+      بنختم السنة سوا، والسنة دي كان لينا فيها ذكريات كتير حلوة، وكل ذكرى معاكي غالية على قلبي. نفسي نبدأ سنة جديدة وإحنا جنب بعض، ونفضل نكتب حكايات أحلى وأحلى ❤️
+      <br><br>
+      آسف لو زعلتك في يوم، وشكرًا لوجودك في حياتي. إنتي سندي، وشكرًا لكل يوم كنتي معايا وبتسهّلي عليا الأيام.
+      <br><br>
+      إنتي أحلى حاجة في الدنيا كلها. بحب ضحكتك وهزارك وقلشاتك اللي بيخلّوا أي وقت معاكي أحلى، وحتى رخامتك واستفزازك على قلبي زي العسل 😂❤️
+      <br><br>
+      ربنا يخليكي ليا يا عمري، ويارب العمر كله سوا والسنين كلها مع بعض، وعقبال ما نحتفل في بيتنا بقى ونزيّن شجرتنا سوا 🎄🏡
+      <br><br>
+      بحبككككككك مووووووووت يا كتكوتي 😍
+      <br><br>
+      بحبك يا أحلى حاجة في حياتي 🥹♥️♥️
+    `;
+    document.getElementById("open-love-message").addEventListener("click", () => {
+      loveMessageModal.hidden = false;
+      document.getElementById("close-love-message").focus();
+    });
+    document.getElementById("close-love-message").addEventListener("click", () => {
+      loveMessageModal.hidden = true;
+      document.getElementById("open-love-message").focus();
+    });
+    loveMessageModal.addEventListener("click", (event) => {
+      if (event.target === loveMessageModal) {
+        loveMessageModal.hidden = true;
+        document.getElementById("open-love-message").focus();
+      }
+    });
+
+    document.getElementById("show-memories").addEventListener("click", () => {
+      document.getElementById("welcome").hidden = true;
+      const journey = document.getElementById("journey");
+      journey.classList.add("active");
+      document.getElementById("quiz-invitation").hidden = false;
+      document.getElementById("romantic-quiz").hidden = true;
+      document.getElementById("quiz-complete").hidden = true;
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById("start-romantic-quiz").addEventListener("click", () => {
+      currentQuestionIndex = 0;
+      romanticAnswers.length = 0;
+      renderRomanticQuestion();
+      document.getElementById("quiz-invitation").hidden = true;
+      document.getElementById("romantic-quiz").hidden = false;
+    });
+
+    document.getElementById("quiz-response").addEventListener("input", (event) => {
+      const response = event.currentTarget;
+      document.getElementById("quiz-next").disabled = response.value.trim().length === 0;
+      document.getElementById("quiz-feedback").textContent = "";
+    });
+
+    document.getElementById("quiz-next").addEventListener("click", () => {
+      const response = document.getElementById("quiz-response");
+      const answer = response.value.trim();
+      if (!answer) {
+        document.getElementById("quiz-feedback").textContent = "اكتبي إجابتك الأول يا قلبي ❤️";
+        response.focus();
+        return;
+      }
+      romanticAnswers[currentQuestionIndex] = answer;
+
+      if (currentQuestionIndex === ROMANTIC_QUESTIONS.length - 1) {
+        document.getElementById("romantic-quiz").hidden = true;
+        renderRomanticAnswers();
+        document.getElementById("quiz-complete").hidden = false;
+        return;
+      }
+      currentQuestionIndex++;
+      renderRomanticQuestion();
+    });
+
+    document.getElementById("journey-back").addEventListener("click", () => {
+      document.getElementById("journey").classList.remove("active");
+      document.getElementById("welcome").hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById("open-tree").addEventListener("click", () => {
+      document.getElementById("journey").classList.remove("active");
+      document.getElementById("gift").style.display = "block";
+      welcomeSong.pause();
+      welcomeSong.currentTime = 0;
+      treeSong.currentTime = 0;
+      treeSong.play().catch(() => {
+        document.getElementById("gift").setAttribute("data-tree-song-pending", "true");
+      });
+      document.getElementById("open-love-message").hidden =
+        document.getElementById("tree-decorations").childElementCount === 0;
+      renderTree("tree-photos", "tree-lights");
+      decorations.replaceChildren();
+      document.getElementById("tree-decorations-back").replaceChildren();
+      clearDecorationsButton.disabled = true;
+      window.scrollTo(0, 0);
+
+      fireworksRunning = true;
+      for (let i = 0; i < 5; i++) setTimeout(burst, i * 240);
+      animateFireworks();
+      setTimeout(() => {
+        fireworksRunning = false;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+      }, 8500);
+    });
+
+    document.getElementById("back-home").addEventListener("click", () => {
+      document.getElementById("gift").style.display = "none";
+      document.getElementById("journey").classList.add("active");
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>

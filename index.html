@@ -16,9 +16,23 @@ body::before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;ba
 .gate input::placeholder{color:rgba(255,244,226,.72)}
 .gate input:focus{box-shadow:0 0 0 4px rgba(239,198,109,.19),0 18px 44px rgba(0,0,0,.4),inset 0 0 25px rgba(255,255,255,.06);transform:translateY(-2px)}
 .gate input:read-only{cursor:progress}
-.status{margin:14px 0 0;color:#ffe2b5;text-align:center;font-size:.94rem;text-shadow:0 2px 10px rgba(0,0,0,.42)}
-.status[hidden]{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.year-transition{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 43%,rgba(239,198,109,.16),transparent 28%),linear-gradient(145deg,#173b2a,#091f16 72%,#351018)}
+.year-transition[hidden]{display:none}
+.year-transition::before{position:absolute;inset:-20%;content:"";background-image:radial-gradient(circle,#fff4e2 0 2px,transparent 2.7px),radial-gradient(circle,#efc66d 0 1.7px,transparent 2.4px);background-size:95px 95px,137px 137px;background-position:17px 21px,48px 66px;opacity:.25;animation:snowfall 8s linear infinite}
+.year-card{position:relative;display:grid;place-items:center;width:min(78vw,520px);height:min(42vw,260px);max-height:260px;min-height:170px;perspective:900px}
+.year-face{position:absolute;inset:0;display:grid;place-items:center;border:1px solid rgba(239,198,109,.55);border-radius:30px;background:linear-gradient(145deg,rgba(24,68,48,.94),rgba(8,31,22,.96));box-shadow:0 28px 70px rgba(0,0,0,.44),inset 0 0 40px rgba(239,198,109,.07);font-family:Georgia,"Times New Roman",serif;font-size:clamp(5.5rem,18vw,9.5rem);line-height:1;font-weight:700;letter-spacing:.02em;color:#fff4e2;text-shadow:0 6px 28px rgba(239,198,109,.22);backface-visibility:hidden}
+.year-old{animation:year-out 1.05s cubic-bezier(.55,.05,.42,.96) 700ms forwards}
+.year-new{transform:rotateY(90deg);color:#efc66d;animation:year-in 1.05s cubic-bezier(.55,.05,.42,.96) 1.45s forwards}
+.year-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#efc66d;box-shadow:0 0 14px #efc66d}
+.year-spark:nth-of-type(1){left:8%;top:22%;animation:spark 1.8s ease-in-out infinite}
+.year-spark:nth-of-type(2){right:12%;top:30%;animation:spark 2.2s ease-in-out .35s infinite}
+.year-spark:nth-of-type(3){left:18%;bottom:18%;animation:spark 2s ease-in-out .7s infinite}
+.year-spark:nth-of-type(4){right:20%;bottom:12%;animation:spark 2.4s ease-in-out .9s infinite}
+@keyframes year-out{to{transform:rotateY(-90deg);opacity:.15}}
+@keyframes year-in{to{transform:rotateY(0deg)}}
+@keyframes spark{50%{transform:scale(2);opacity:.35}}
+@keyframes snowfall{to{transform:translateY(20%) rotate(8deg)}}
 iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;background:#0b2119}
 @media(prefers-reduced-motion:no-preference){.gate input:not(:focus){animation:soft-glow 3.6s ease-in-out infinite alternate}@keyframes soft-glow{to{box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 24px rgba(239,198,109,.11)}}}
 </style>
@@ -31,26 +45,40 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
 <input id="password" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="&#1603;&#1604;&#1605;&#1577; &#1575;&#1604;&#1587;&#1585;" required>
 <button class="sr-only" id="unlock-button" type="submit" aria-label="افتحي المفاجأة">افتحي المفاجأة</button>
 </form>
-<p class="status" id="status" aria-live="polite" hidden></p>
 </main>
+<section class="year-transition" id="year-transition" aria-label="الانتقال إلى عام 2027" hidden>
+  <div class="year-card">
+    <div class="year-face year-old">2026</div>
+    <div class="year-face year-new">2027</div>
+  </div>
+  <i class="year-spark"></i><i class="year-spark"></i><i class="year-spark"></i><i class="year-spark"></i>
+</section>
 <script>
 (function(){
-  var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),status=document.getElementById('status');
+  var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),yearTransition=document.getElementById('year-transition');
   var iterations=600000,magic='MOOONV1!';
   function loadParts(){
-    return Promise.all(Array.from({length:13},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin').then(function(response){if(!response.ok)throw new Error('في مشكلة في تحميل المفاجأة، حاولي تاني.');return response.arrayBuffer()})})).catch(function(error){status.textContent=error.message||'في مشكلة في تحميل المفاجأة، حاولي تاني.';status.hidden=false;return null});
+    return Promise.all(Array.from({length:13},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin').then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
   }
   var partsPromise=loadParts();
   var isUnlocking=false;
   function decode(bytes){return new TextDecoder().decode(bytes)}
+  function showYearTransition(){
+    yearTransition.hidden=false;
+    var oldYear=yearTransition.querySelector('.year-old'),newYear=yearTransition.querySelector('.year-new');
+    oldYear.style.animation='none';newYear.style.animation='none';
+    void yearTransition.offsetWidth;
+    oldYear.style.animation='';newYear.style.animation='';
+    return new Promise(function(resolve){setTimeout(resolve,2800)});
+  }
   async function unlock(event){
     event.preventDefault();
     if(isUnlocking)return;
-    isUnlocking=true;button.disabled=true;field.readOnly=true;status.textContent='ثواني وبنفتحلك المفاجأة...';status.hidden=false;
+    isUnlocking=true;button.disabled=true;field.readOnly=true;
     try{
       var parts=await partsPromise;
       if(!parts){partsPromise=loadParts();parts=await partsPromise}
-      if(!parts)throw new Error('في مشكلة في تحميل المفاجأة، حاولي تاني.');
+      if(!parts)throw new Error('Package unavailable');
       var total=parts.reduce(function(sum,part){return sum+part.byteLength},0),raw=new Uint8Array(total),cursor=0;
       parts.forEach(function(part){raw.set(new Uint8Array(part),cursor);cursor+=part.byteLength});
       if(decode(raw.subarray(0,8))!==magic)throw new Error('ملف المفاجأة مش صالح.');
@@ -62,8 +90,9 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
       var page=manifest.html;replacements.forEach(function(file){page=page.split(file.path).join(file.url)});
       var frame=document.createElement('iframe');frame.title='Surprise';frame.setAttribute('allow','autoplay');
       frame.addEventListener('load',function(){var song=frame.contentDocument.getElementById('welcome-song');song.play().catch(function(){frame.contentDocument.getElementById('welcome').setAttribute('data-song-pending','true')})},{once:true});
+      await showYearTransition();
       frame.srcdoc=page;document.body.replaceChildren(frame);
-    }catch(error){status.textContent=error.name==='OperationError'?'كلمة السر مش صحيحة.':(error.message||'حصلت مشكلة، حاولي تاني.');status.hidden=false;button.disabled=false;field.readOnly=false;field.focus();isUnlocking=false}
+    }catch(error){button.disabled=false;field.readOnly=false;field.value='';field.focus();isUnlocking=false}
   }
   form.addEventListener('submit',unlock);
 })();

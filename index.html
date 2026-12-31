@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>A New Year Surprise</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 45%,rgba(186,25,61,.16),transparent 42%),#100910;color:#fff4e2}.gate{width:min(420px,100%);padding:38px 24px;border:1px solid rgba(186,25,61,.5);border-radius:26px;background:linear-gradient(180deg,#1d111f,#180e1b);box-shadow:0 0 40px rgba(186,25,61,.16);text-align:center}.lock{font-size:3.5rem}.gate h1{margin:14px 0 22px;color:#f04462;font-size:1.4rem}.gate input,.gate button{width:100%;min-height:50px;padding:12px;border-radius:12px;font:inherit}.gate input{border:1px solid rgba(186,25,61,.45);outline:none;background:#160c19;color:#fff4e2;text-align:center}.gate input:focus{border-color:#f04462;box-shadow:0 0 0 3px rgba(240,68,98,.15)}.gate button{margin-top:12px;border:0;background:linear-gradient(110deg,#ed3d5b,#b80f3a);color:#fff8ed;font-weight:700;cursor:pointer}.gate button:disabled{opacity:.65;cursor:wait}.status{min-height:1.5em;margin:12px 0 0;color:#f7a2b0;font-size:.9rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b2119}
+</style>
+</head>
+<body>
+<main class="gate" id="gate">
+<div class="lock" aria-hidden="true">&#128274;</div>
+<h1>A surprise is waiting</h1>
+<form id="unlock-form">
+<label class="sr-only" for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+<button id="unlock-button" type="submit">Open</button>
+</form>
+<p class="status" id="status" aria-live="polite"></p>
+</main>
+<script>
+(function(){
+  var form=document.getElementById('unlock-form');
+  var field=document.getElementById('password');
+  var button=document.getElementById('unlock-button');
+  var status=document.getElementById('status');
+  var iterations=600000;
+  var magic='MOOONV1!';
+  function bytesToString(bytes){return new TextDecoder().decode(bytes)}
+  async function unlock(event){
+    event.preventDefault();
+    button.disabled=true;
+    status.textContent='';
+    try{
+      var response=await fetch('vault.bin',{cache:'no-store'});
+      if(!response.ok)throw new Error('Could not load the surprise. Try again.');
+      var raw=new Uint8Array(await response.arrayBuffer());
+      if(bytesToString(raw.subarray(0,8))!==magic)throw new Error('The surprise file is invalid.');
+      var salt=raw.slice(8,24);
+      var iv=raw.slice(24,36);
+      var encrypted=raw.slice(36);
+      var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),{name:'PBKDF2'},false,['deriveKey']);
+      var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+      var clear=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128},key,encrypted));
+      var view=new DataView(clear.buffer,clear.byteOffset,clear.byteLength);
+      var manifestLength=view.getUint32(0,false);
+      var manifest=JSON.parse(bytesToString(clear.subarray(4,4+manifestLength)));
+      var dataStart=4+manifestLength;
+      var replacements=[];
+      manifest.files.forEach(function(file){
+        var data=clear.slice(dataStart+file.offset,dataStart+file.offset+file.length);
+        replacements.push({path:file.path,url:URL.createObjectURL(new Blob([data],{type:file.type}))});
+      });
+      var page=manifest.html;
+      replacements.forEach(function(file){page=page.split(file.path).join(file.url)});
+      var frame=document.createElement('iframe');
+      frame.title='Surprise';
+      frame.setAttribute('allow','autoplay');
+      document.body.replaceChildren(frame);
+      frame.srcdoc=page;
+    }catch(error){
+      status.textContent=error.name==='OperationError'?'Wrong password.':(error.message||'Something went wrong. Try again.');
+      button.disabled=false;
+      field.focus();
+    }
+  }
+  form.addEventListener('submit',unlock);
+})();
+</script>
+</body>
+</html>

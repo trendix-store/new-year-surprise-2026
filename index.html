@@ -16,6 +16,9 @@ body::before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;ba
 .gate input::placeholder{color:rgba(255,244,226,.72)}
 .gate input:focus{box-shadow:0 0 0 4px rgba(239,198,109,.19),0 18px 44px rgba(0,0,0,.4),inset 0 0 25px rgba(255,255,255,.06);transform:translateY(-2px)}
 .gate input:read-only{cursor:progress}
+.gate button{display:block;width:100%;min-height:58px;margin-top:14px;border:1px solid #efc66d;border-radius:999px;background:linear-gradient(135deg,#318253,#123b29);color:#fff4e2;font:700 1.05rem Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.gate button:disabled{cursor:progress;opacity:.7}
+.gate button:focus-visible{outline:3px solid #fff4e2;outline-offset:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .year-transition{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 43%,rgba(239,198,109,.16),transparent 28%),linear-gradient(145deg,#173b2a,#091f16 72%,#351018)}
 .year-transition[hidden]{display:none}
@@ -43,7 +46,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
 <form id="unlock-form">
 <label class="sr-only" for="password">كلمة السر</label>
 <input id="password" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="&#1603;&#1604;&#1605;&#1577; &#1575;&#1604;&#1587;&#1585;" required>
-<button class="sr-only" id="unlock-button" type="submit" aria-label="افتحي المفاجأة">افتحي المفاجأة</button>
+<button id="unlock-button" type="submit" aria-label="دخول">دخول 💞</button>
 </form>
 </main>
 <section class="year-transition" id="year-transition" aria-label="الانتقال إلى عام 2027" hidden>
@@ -58,8 +61,8 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),yearTransition=document.getElementById('year-transition');
   var iterations=600000,magic='MOOONV1!';
   function loadParts(){
-    var cacheVersion='enlarged-static-tree-20261231';
-    return Promise.all(Array.from({length:25},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion),{cache:'no-store'}).then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
+    var cacheVersion='instant-entry-fixed-20261231';
+    return Promise.all(Array.from({length:26},function(_,index){return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion),{cache:'no-store'}).then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()})})).catch(function(){return null});
   }
   var partsPromise=loadParts();
   var isUnlocking=false;
@@ -91,7 +94,7 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
       var page=manifest.html;replacements.forEach(function(file){page=page.split(file.path).join(file.url)});
       var frame=document.createElement('iframe');frame.title='Surprise';frame.setAttribute('allow','autoplay');
       frame.addEventListener('load',function(){var song=frame.contentDocument.getElementById('welcome-song');song.play().catch(function(){frame.contentDocument.getElementById('welcome').setAttribute('data-song-pending','true')})},{once:true});
-      await showYearTransition();
+      // Open the surprise directly instead of adding a loading delay.
       frame.srcdoc=page;document.body.replaceChildren(frame);
     }catch(error){button.disabled=false;field.readOnly=false;field.value='';field.focus();isUnlocking=false}
   }

@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>A New Year Surprise</title>
+<title>مفاجأة ليكي 🎁</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 45%,rgba(186,25,61,.16),transparent 42%),#100910;color:#fff4e2}.gate{width:min(420px,100%);padding:38px 24px;border:1px solid rgba(186,25,61,.5);border-radius:26px;background:linear-gradient(180deg,#1d111f,#180e1b);box-shadow:0 0 40px rgba(186,25,61,.16);text-align:center}.lock{font-size:3.5rem}.gate h1{margin:14px 0 22px;color:#f04462;font-size:1.4rem}.gate input,.gate button{width:100%;min-height:50px;padding:12px;border-radius:12px;font:inherit}.gate input{border:1px solid rgba(186,25,61,.45);outline:none;background:#160c19;color:#fff4e2;text-align:center}.gate input:focus{border-color:#f04462;box-shadow:0 0 0 3px rgba(240,68,98,.15)}.gate button{margin-top:12px;border:0;background:linear-gradient(110deg,#ed3d5b,#b80f3a);color:#fff8ed;font-weight:700;cursor:pointer}.gate button:disabled{opacity:.65;cursor:wait}.status{min-height:1.5em;margin:12px 0 0;color:#f7a2b0;font-size:.9rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b2119}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 0,rgba(239,198,109,.16),transparent 48%),linear-gradient(160deg,#173b2a,#0b2119 68%,#351018);color:#fff4e2}.gate{position:relative;width:min(620px,100%);padding:clamp(28px,7vh,58px) 24px;border:1px solid rgba(239,198,109,.7);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(239,198,109,.18),transparent 62%),linear-gradient(145deg,rgba(18,61,42,.96),rgba(11,33,25,.96));box-shadow:0 14px 32px rgba(0,0,0,.3),inset 0 0 25px rgba(255,255,255,.025);text-align:center}.ornaments{margin-bottom:14px;font-size:2rem;letter-spacing:.45em}.lock{font-size:3rem;filter:drop-shadow(0 5px 8px rgba(0,0,0,.3))}.gate h1{margin:14px 0 22px;color:#efc66d;font-size:clamp(1.25rem,5vw,1.7rem)}.gate input,.gate button{width:100%;min-height:50px;padding:12px;border-radius:12px;font:inherit}.gate input{border:1px solid rgba(239,198,109,.55);outline:none;background:rgba(7,20,15,.7);color:#fff4e2;text-align:center}.gate input:focus{border-color:#efc66d;box-shadow:0 0 0 3px rgba(239,198,109,.14)}.gate button{margin-top:12px;border:1px solid rgba(239,198,109,.65);background:linear-gradient(110deg,#7d1522,#b31d34);color:#fff8ed;font-weight:700;cursor:pointer}.gate button:disabled{opacity:.55;cursor:wait}.status{min-height:1.6em;margin:14px 0 0;color:#ffe1a0;font-size:.9rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b2119}
 </style>
 </head>
 <body>
 <main class="gate" id="gate">
+<div class="ornaments" aria-hidden="true">&#127876; &#10024; &#127873;</div>
 <div class="lock" aria-hidden="true">&#128274;</div>
-<h1>A surprise is waiting</h1>
+<h1>المفاجأة مستنياكي يا حبيبتي ❤️</h1>
 <form id="unlock-form">
-<label class="sr-only" for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
-<button id="unlock-button" type="submit">Open</button>
+<label class="sr-only" for="password">كلمة السر</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="اكتبي كلمة السر هنا" required>
+<button id="unlock-button" type="submit" disabled>جاري تجهيز المفاجأة...</button>
 </form>
-<p class="status" id="status" aria-live="polite"></p>
+<p class="status" id="status" aria-live="polite">بنجهز مفاجأتك... لحظات 🎄</p>
 </main>
 <script>
 (function(){
@@ -28,34 +29,53 @@
   var status=document.getElementById('status');
   var iterations=600000;
   var magic='MOOONV1!';
+  function loadParts(){
+    button.disabled=true;
+    status.textContent='بنجهز مفاجأتك... لحظات';
+    return Promise.all(Array.from({length:13},function(_,index){
+      return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin',{cache:'no-store'}).then(function(response){
+        if(!response.ok)throw new Error('حصلت مشكلة في تحميل المفاجأة، حاولي تاني.');
+        return response.arrayBuffer();
+      });
+    })).then(function(parts){
+      button.disabled=false;
+      button.textContent='افتحي المفاجأة ✨';
+      button.dataset.ready='true';
+      status.textContent='جاهزة';
+      return parts;
+    }).catch(function(error){
+      button.disabled=false;
+      button.textContent='حاولي تاني';
+      button.dataset.ready='false';
+      status.textContent=error.message||'حصلت مشكلة في تحميل المفاجأة.';
+      return null;
+    });
+  }
+  var partsPromise=loadParts();
   function bytesToString(bytes){return new TextDecoder().decode(bytes)}
   async function unlock(event){
     event.preventDefault();
     button.disabled=true;
     status.textContent='';
     try{
-      var parts=await Promise.all(Array.from({length:26},function(_,index){
-        return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin',{cache:'no-store'}).then(function(response){
-          if(!response.ok)throw new Error('Could not load the surprise. Try again.');
-          return response.arrayBuffer();
-        });
-      }));
+      if(button.dataset.ready!=='true'){
+        partsPromise=loadParts();
+        return;
+      }
+      var parts=await partsPromise;
+      if(!parts)throw new Error('حصلت مشكلة في تحميل المفاجأة، حاولي تاني.');
       var total=parts.reduce(function(sum,part){return sum+part.byteLength},0);
-      var raw=new Uint8Array(total);
-      var cursor=0;
+      var raw=new Uint8Array(total),cursor=0;
       parts.forEach(function(part){raw.set(new Uint8Array(part),cursor);cursor+=part.byteLength});
-      if(bytesToString(raw.subarray(0,8))!==magic)throw new Error('The surprise file is invalid.');
-      var salt=raw.slice(8,24);
-      var iv=raw.slice(24,36);
-      var encrypted=raw.slice(36);
+      if(bytesToString(raw.subarray(0,8))!==magic)throw new Error('ملف المفاجأة مش متاح دلوقتي.');
+      var salt=raw.slice(8,24),iv=raw.slice(24,36),encrypted=raw.slice(36);
       var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),{name:'PBKDF2'},false,['deriveKey']);
       var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
       var clear=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128},key,encrypted));
       var view=new DataView(clear.buffer,clear.byteOffset,clear.byteLength);
       var manifestLength=view.getUint32(0,false);
       var manifest=JSON.parse(bytesToString(clear.subarray(4,4+manifestLength)));
-      var dataStart=4+manifestLength;
-      var replacements=[];
+      var dataStart=4+manifestLength,replacements=[];
       manifest.files.forEach(function(file){
         var data=clear.slice(dataStart+file.offset,dataStart+file.offset+file.length);
         replacements.push({path:file.path,url:URL.createObjectURL(new Blob([data],{type:file.type}))});
@@ -63,13 +83,18 @@
       var page=manifest.html;
       replacements.forEach(function(file){page=page.split(file.path).join(file.url)});
       var frame=document.createElement('iframe');
-      frame.title='Surprise';
+      frame.title='المفاجأة';
       frame.setAttribute('allow','autoplay');
-      document.body.replaceChildren(frame);
+      frame.addEventListener('load',function(){
+        var song=frame.contentDocument.getElementById('welcome-song');
+        song.play().catch(function(){frame.contentDocument.getElementById('welcome').setAttribute('data-song-pending','true')});
+      },{once:true});
       frame.srcdoc=page;
+      document.body.replaceChildren(frame);
     }catch(error){
-      status.textContent=error.name==='OperationError'?'Wrong password.':(error.message||'Something went wrong. Try again.');
+      status.textContent=error.name==='OperationError'?'كلمة السر مش صحيحة.':(error.message||'حصلت مشكلة، حاولي تاني.');
       button.disabled=false;
+      button.textContent='افتحي المفاجأة ✨';
       field.focus();
     }
   }

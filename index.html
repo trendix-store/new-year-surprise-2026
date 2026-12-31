@@ -60,57 +60,21 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
 </section>
 <script>
 (function(){
-  var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),status=document.getElementById('gate-status'),yearTransition=document.getElementById('year-transition');
-  var iterations=600000,magic='MOOONV1!',gatePassword='Mon&Nesro4/11/2024';
-  function loadParts(){
-    var cacheVersion='rebuilt-eight-chunks-20270101';
-    return Promise.all(Array.from({length:8},function(_,index){
-      return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion)+'&part='+String(index+1),{cache:'no-store'})
-        .then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()});
-    })).catch(function(){return null});
-  }
-  var partsPromise=loadParts();
-  partsPromise.then(function(parts){
-    if(parts){button.disabled=false;button.textContent='دخول 💞';status.textContent='';}
-    else{status.textContent='تعذر تجهيز المفاجأة، حدّثي الصفحة وحاولي مرة تانية.';}
-  });
-  var isUnlocking=false;
-  function decode(bytes){return new TextDecoder().decode(bytes)}
-  function showYearTransition(){
-    yearTransition.hidden=false;
-    var oldYear=yearTransition.querySelector('.year-old'),newYear=yearTransition.querySelector('.year-new');
-    oldYear.style.animation='none';newYear.style.animation='none';
-    void yearTransition.offsetWidth;
-    oldYear.style.animation='';newYear.style.animation='';
-    return new Promise(function(resolve){setTimeout(resolve,2800)});
-  }
-  async function unlock(event){
+  var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),status=document.getElementById('gate-status');
+  var gatePassword='Mon&Nesro4/11/2024';
+  button.disabled=false;
+  button.textContent='دخول 💞';
+  status.textContent='';
+  function unlock(event){
     event.preventDefault();
-    if(isUnlocking)return;
-    isUnlocking=true;button.disabled=true;button.textContent='جاري الدخول...';field.readOnly=true;status.textContent='جاري تجهيز المفاجأة يا قلبي...';
-    try{
-      var parts=await partsPromise;
-      if(!parts){partsPromise=loadParts();parts=await partsPromise}
-      if(!parts)throw new Error('Package unavailable');
-      var total=parts.reduce(function(sum,part){return sum+part.byteLength},0),raw=new Uint8Array(total),cursor=0;
-      parts.forEach(function(part){raw.set(new Uint8Array(part),cursor);cursor+=part.byteLength});
-      if(decode(raw.subarray(0,8))!==magic)throw new Error('ملف المفاجأة مش صالح.');
-      var material=await crypto.subtle.importKey('raw',new TextEncoder().encode(gatePassword),{name:'PBKDF2'},false,['deriveKey']);
-      var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(8,24),iterations:iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
-      var clear=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(24,36),tagLength:128},key,raw.slice(36)));
-      var view=new DataView(clear.buffer,clear.byteOffset,clear.byteLength),manifestLength=view.getUint32(0,false),manifest=JSON.parse(decode(clear.subarray(4,4+manifestLength))),dataStart=4+manifestLength,replacements=[];
-      manifest.files.forEach(function(file){var data=clear.slice(dataStart+file.offset,dataStart+file.offset+file.length);replacements.push({path:file.path,url:URL.createObjectURL(new Blob([data],{type:file.type}))})});
-      var page=manifest.html;replacements.forEach(function(file){page=page.split(file.path).join(file.url)});
-      var frame=document.createElement('iframe');frame.title='Surprise';frame.setAttribute('allow','autoplay');
-      frame.addEventListener('load',function(){var song=frame.contentDocument.getElementById('welcome-song');song.play().catch(function(){frame.contentDocument.getElementById('welcome').setAttribute('data-song-pending','true')})},{once:true});
-      frame.srcdoc=page;document.body.replaceChildren(frame);
-    }catch(error){
-      button.disabled=false;button.textContent='دخول 💞';field.readOnly=false;isUnlocking=false;
-      if(error&&error.message==='Package unavailable')status.textContent='المفاجأة مش متاحة حاليًا، حدّثي الصفحة وحاولي مرة تانية.';
-      else if(error&&error.name==='OperationError')status.textContent='كلمة السر غير صحيحة، حاولي تاني يا قلبي ❤️';
-      else status.textContent='تعذر فتح المفاجأة. حدّثي الصفحة وحاولي مرة تانية.';
+    if(field.value!==gatePassword){
+      status.textContent='كلمة السر غير صحيحة، حاولي تاني يا قلبي ❤️';
       field.select();field.focus();
+      return;
     }
+    button.disabled=true;
+    button.textContent='يلا جوّه ❤️';
+    window.location.href='surprise.html';
   }
   form.addEventListener('submit',unlock);
 })();

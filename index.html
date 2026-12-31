@@ -63,8 +63,8 @@ iframe{position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;backgrou
   var form=document.getElementById('unlock-form'),field=document.getElementById('password'),button=document.getElementById('unlock-button'),status=document.getElementById('gate-status'),yearTransition=document.getElementById('year-transition');
   var iterations=600000,magic='MOOONV1!',gatePassword='Mon&Nesro4/11/2024';
   function loadParts(){
-    var cacheVersion='rebuilt-confirmed-password-20270101';
-    return Promise.all(Array.from({length:32},function(_,index){
+    var cacheVersion='rebuilt-eight-chunks-20270101';
+    return Promise.all(Array.from({length:8},function(_,index){
       return fetch('vault-'+String(index+1).padStart(2,'0')+'.bin?version='+encodeURIComponent(cacheVersion)+'&part='+String(index+1),{cache:'no-store'})
         .then(function(response){if(!response.ok)throw new Error('Package unavailable');return response.arrayBuffer()});
     })).catch(function(){return null});
